@@ -120,7 +120,10 @@ def main():
     add_parsers(sub)
     from . import dynamics
     dynamics.add_parser(sub)
+    from . import sampling
+    sampling.add_parser(sub)
     a=p.parse_args()
+    if a.cmd=='ipad-sampling': sampling.execute(a); return
     if a.cmd=='ipad-dynamics': dynamics.execute(a); return
     if a.cmd in ('ipad-fetch','ipad-profile'): execute(a); return
     if a.cmd=='fetch-upstream': print(fetch_upstream(a.ref)); return

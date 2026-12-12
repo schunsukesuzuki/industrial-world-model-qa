@@ -1,6 +1,6 @@
 # Development roadmap
 
-Baseline: 2026-12-12 JST / v0.2.2. See [milestones](MILESTONES.md), [architecture](ARCHITECTURE.md) and [hypotheses](RESEARCH_HYPOTHESES.md).
+Baseline: 2026-12-12 JST / v0.2.2; v0.2.3 implementation update. See [milestones](MILESTONES.md), [architecture](ARCHITECTURE.md) and [hypotheses](RESEARCH_HYPOTHESES.md).
 
 ## Scope and sequencing
 
@@ -14,7 +14,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.2.1 | Structural profiling | 150 sequences / 24,402 frames reported; original strict label gate FAIL |
 | v0.2.1.1 | Per-sequence label parser | Implemented; updated strict gate and unit-test results pending |
 | v0.2.2 | Train-only temporal dynamics | Implemented; real-data ACF/FFT results pending |
-| v0.2.3 | Temporal sampling design | Next: compare 16 clip/stride settings, feasible coverage, aliasing proxies, cost and Pareto set |
+| v0.2.3 | Temporal sampling design | Implemented: 16 clip/stride settings, feasible coverage, aliasing proxies, cost and Pareto set; execution pending |
 | v0.3.0 | Sequence-aware Video Dataset / DataLoader | Manifest-backed deterministic clips, no crossing video boundaries |
 | v0.3.1 | Split isolation and leakage QA | Video-grouped validation split, duplicate-content audit, frozen split manifest |
 | v0.3.2 | Experiment tracking | Stable run IDs, immutable configs, split/model hashes and comparable result records |

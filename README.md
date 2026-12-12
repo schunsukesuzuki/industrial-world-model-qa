@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.2.2
+# Industrial World Model QA — v0.2.3
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -76,6 +76,18 @@ No download or Compose rebuild required. Run after structural profiling; the str
 All extracted files are SHA-256 checked against the acquisition manifest. Only training images are decoded and analyzed; the test set is not used for sampling decisions. Each sequence is processed independently at stride 1, with consecutive numeric frame indices required. Resize grayscale to 96x96, compute mean absolute adjacent-frame difference on [0,1], remove a linear trend and estimate overlap-normalized autocorrelation and a Hann-windowed FFT. The default candidate lag search is 4–96 frame intervals with at least three cycles of observed motion. ACF peak >= 0.45 and spectral peak power >= 15% of all non-DC power are required, with ACF/FFT agreement within max(2 frames, 20% of lag). These are exploratory heuristic thresholds, not calibrated significance levels. Flat, short and disagreeing signals abstain. Motion energy can have harmonic periods different from the actual machine cycle; no physical period is asserted. FPS is unknown, so all periods are frame intervals. No clip length or stride is selected yet.
 
 Outputs: artifacts/<UTC>_ipad-dynamics/{experiment.json,sequences.csv,signals.jsonl,dynamics.json,report.md,diagnostics.png,period_distribution.png,gate.json}. The diagnostics plot displays the first accepted sequence ID per device (or first sequence if none), not an unbiased representative. Per-device medians and quartiles summarize accepted candidates only. PASS denotes execution integrity, even if all sequences abstain. See [v0.2.2 log](docs/logs/v0.2.2.md).
+
+## v0.2.3 — Train-only temporal sampling design
+
+Compare 16 clip-length/stride combinations using a successful v0.2.2 run. No additional data download or Docker rebuild is required.
+
+    docker compose exec -T lab python -m industrial_qa ipad-dynamics --devices S01 R01
+    DYNAMICS=$(ls -dt artifacts/*_ipad-dynamics | head -1)
+    docker compose exec -T lab python -m industrial_qa ipad-sampling --devices S01 R01 --dynamics-run "$DYNAMICS" --verify-signals
+
+An existing successful dynamics run can be supplied instead. The explicit run directory is validated against the acquisition manifest, source configuration, sequence inventory and recomputed period diagnostics. Optional --verify-signals re-decodes all training images to confirm motion signals; without it the gate checks historical artifact consistency, not original image-to-signal correspondence.
+
+Outputs include per-policy and per-sequence CSV, coverage and Pareto plots, sampling.json and decision.json. Compare eligible windows, period coverage, common-support scalar motion-energy reconstruction, spectral risk and attention-cost proxies. These are not measured model quality or runtime. Missing objectives are disclosed; no policy is automatically selected. The 8/2 workshop baseline is not an optimum. See [mathematical specification](docs/logs/v0.2.3.md).
 
 ## Native macOS MPS — actual GPU training
 

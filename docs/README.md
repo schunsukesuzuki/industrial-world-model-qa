@@ -17,4 +17,4 @@ The project is a non-commercial research harness for lightweight industrial vide
 
 The versioned logs are authoritative for observed results. Planning documents are authoritative for intended scope and proposed protocol, subject to explicit revision. A successful execution gate does not imply scientific success. Record design changes and their rationale in the relevant version log before adopting them.
 
-Immediate next work: v0.2.3 temporal sampling design, using training-only evidence. The corrected annotation gate and v0.2.2 real-data execution remain unverified in the supplied records. Do not confuse a planned milestone with a completed milestone.
+Immediate next work: execute v0.2.3 temporal sampling design, using training-only evidence; implementation is committed. The corrected annotation gate and v0.2.2 real-data execution remain unverified in the supplied records. Do not confuse a planned milestone with a completed milestone.

@@ -19,7 +19,7 @@ Observed: Docker CPU smoke and short synthetic/Walking Tours workshop runs repor
 
 ## M1 — Data and temporal foundation
 
-Observed: S01/R01 subset profiling reported 24,438 verified files, 24,402 frames, 150 sequences. Original strict annotation gate failed; 36 per-sequence NPY files subsequently identified. Corrected parser and train-only dynamics implemented, but updated gate outputs have not been supplied.
+Observed: S01/R01 subset profiling reported 24,438 verified files, 24,402 frames, 150 sequences. Original strict annotation gate failed; 36 per-sequence NPY files subsequently identified. Corrected parser, train-only dynamics and sampling comparison implemented, but updated gate outputs have not been supplied.
 
 Exit checks:
 - Record acquisition provenance and integrity evidence, dataset use conditions, and updated strict annotation gate. Independently check within-video label alignment/semantics before downstream anomaly evaluation.
