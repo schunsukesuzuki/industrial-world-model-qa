@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.2.1.1
+# Industrial World Model QA — v0.2.2
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -62,6 +62,16 @@ Outputs under artifacts/<UTC>_ipad-profile/: profile.json, sequences.csv, report
  Unexpected label layouts require inspection rather than guessed labels. Frame files alone do not establish FPS or duration; these remain null. No event/semantic annotation alignment is claimed. A structural PASS does not mean ready for anomaly evaluation or independent train/test leak checks.
 
 The new implementation uses existing dependencies; no Compose rebuild is required for an existing bind-mounted checkout. See [versioned logs](docs/logs/README.md).
+
+## v0.2.2 — Train-only temporal dynamics
+
+No download or Compose rebuild required. Run after structural profiling; the strict annotation gate is separate and remains required for downstream anomaly evaluation.
+
+    docker compose exec -T lab python -m industrial_qa ipad-dynamics --devices S01 R01
+
+All extracted files are SHA-256 checked against the acquisition manifest. Only training images are decoded and analyzed; the test set is not used for sampling decisions. Each sequence is processed independently at stride 1, with consecutive numeric frame indices required. Resize grayscale to 96x96, compute mean absolute adjacent-frame difference on [0,1], remove a linear trend and estimate overlap-normalized autocorrelation and a Hann-windowed FFT. The default candidate lag search is 4–96 frame intervals with at least three cycles of observed motion. ACF peak >= 0.45 and spectral peak power >= 15% of all non-DC power are required, with ACF/FFT agreement within max(2 frames, 20% of lag). These are exploratory heuristic thresholds, not calibrated significance levels. Flat, short and disagreeing signals abstain. Motion energy can have harmonic periods different from the actual machine cycle; no physical period is asserted. FPS is unknown, so all periods are frame intervals. No clip length or stride is selected yet.
+
+Outputs: artifacts/<UTC>_ipad-dynamics/{experiment.json,sequences.csv,signals.jsonl,dynamics.json,report.md,diagnostics.png,period_distribution.png,gate.json}. The diagnostics plot displays the first accepted sequence ID per device (or first sequence if none), not an unbiased representative. Per-device medians and quartiles summarize accepted candidates only. PASS denotes execution integrity, even if all sequences abstain. See [v0.2.2 log](docs/logs/v0.2.2.md).
 
 ## Native macOS MPS — actual GPU training
 

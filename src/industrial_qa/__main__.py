@@ -118,7 +118,10 @@ def main():
     for name in ('steps','batch-size','seed','cpu-threads'): w.add_argument('--'+name,type=int)
     from .ipad import add_parsers, execute
     add_parsers(sub)
+    from . import dynamics
+    dynamics.add_parser(sub)
     a=p.parse_args()
+    if a.cmd=='ipad-dynamics': dynamics.execute(a); return
     if a.cmd in ('ipad-fetch','ipad-profile'): execute(a); return
     if a.cmd=='fetch-upstream': print(fetch_upstream(a.ref)); return
     if a.cmd=='workshop' and a.device=='mps' and a.view_device is None: a.view_device='cpu'

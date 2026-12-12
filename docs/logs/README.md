@@ -9,5 +9,6 @@ These records capture target-machine validation, quantitative evidence, limitati
 | [v0.2.0](v0.2.0.md) | IPAD acquisition and integrity | Subset acquired; standalone gate evidence pending | 2026-12-12 |
 | [v0.2.1](v0.2.1.md) | Structural dataset profiling | Structural results available; strict label gate FAIL | 2026-12-12 |
 | [v0.2.1.1](v0.2.1.1.md) | Per-sequence annotation parser | Implementation; strict gate pending | 2026-12-12 |
+| [v0.2.2](v0.2.2.md) | Train-only temporal dynamics | Implementation; real-data gate pending | 2026-12-12 |
 
 For future versions, use one Markdown file per version with: objective, environment/provenance, implementation, reproduction commands, run IDs, results, gate status, limitations, and decision/next step. Distinguish execution integrity from scientific hypothesis validation. Record only observed results; mark unverified items explicitly. Keep large artifacts, external data, credentials and machine-specific private paths out of the logs.
