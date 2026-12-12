@@ -227,42 +227,94 @@ def profile_sequence(key, paths, decode_all=False):
             "anomaly_frames": 0 if key[1]=="train" else None,
             "label_status": "assumed_normal_by_official_train_split" if key[1]=="train" else "missing"}
 
+def load_binary_labels(path, expected, context):
+    y = np.load(path, allow_pickle=False)
+    original_shape = list(y.shape)
+    if y.ndim == 2 and 1 in y.shape:
+        y = y.reshape(-1)
+    if y.ndim != 1 or y.dtype.kind not in "biuf" or not np.isin(y, [0, 1]).all():
+        raise ValueError(f"{context}: non-binary or unsupported label array: "
+                         f"{path.name}, shape={original_shape}, dtype={y.dtype}")
+    if len(y) != expected:
+        raise ValueError(f"{context}: label length {len(y)} != {expected} test frames ({path.name})")
+    return y.astype(np.uint8, copy=False), original_shape
+
 def label_tests(dataset, rows, devices, labels_dir=None):
+    # Actual mirror layout: <device>/test_label/<sequence>.npy.
+    # Upstream evaluator also supports device-wide frame_labels_<device>.npy.
     candidates = list(dataset.rglob("*.npy"))
     if labels_dir:
-        candidates += list(Path(labels_dir).rglob("*.npy"))
+        external = Path(labels_dir)
+        if not external.is_dir():
+            raise ValueError(f"Labels directory not found: {external}")
+        candidates += list(external.rglob("*.npy"))
+    candidates = sorted({p.resolve() for p in candidates})
     details = {}
     for dev in devices:
-        tests = sorted((r for r in rows if r["device"]==dev and r["split"]=="test"),
+        tests = sorted((r for r in rows if r["device"] == dev and r["split"] == "test"),
                        key=lambda r: r["sequence"])
-        # Official evaluate.py concatenates lexicographically sorted video folders
-        # and uses a device-wide frame_labels_<dataset_type>.npy array.
+        by_id = {}
+        for p in candidates:
+            if p.parent.name.lower() == "test_label" and device_id(p.parent.parent.name) == dev:
+                if p.stem in by_id:
+                    raise ValueError(f"Duplicate sequence label for {dev}/{p.stem}")
+                by_id[p.stem] = p
         pattern = re.compile(r"^frame_labels_"+dev+r"(?:_.*)?\.npy$", re.I)
-        matches = sorted({p.resolve() for p in candidates if pattern.fullmatch(p.name)})
-        if not matches:
-            details[dev] = {"status": "missing", "candidate_npy_count": len(candidates)}
-            continue
-        if len(matches)!=1:
-            raise ValueError(f"Ambiguous frame labels for {dev}: {matches}")
-        p = matches[0]
-        y = np.load(p, allow_pickle=False)
-        if y.ndim==2 and y.shape[0]==1:
-            y=y[0]
-        if y.ndim!=1 or y.dtype.kind not in "biuf" or not np.isin(y,[0,1]).all():
-            raise ValueError(f"Non-binary or unsupported label array: {p.name}")
+        matches = [p for p in candidates if pattern.fullmatch(p.name)]
+        if len(matches) > 1:
+            raise ValueError(f"Ambiguous device-wide frame labels for {dev}: {matches}")
         expected = sum(r["frames"] for r in tests)
-        if len(y)!=expected:
-            raise ValueError(f"{dev} label length {len(y)} != {expected} test frames")
-        offset=0
+        aggregate = None
+        aggregate_info = None
+        if matches:
+            p = matches[0]
+            aggregate, shape = load_binary_labels(p, expected, dev)
+            aggregate_info = {"file": p.name, "sha256": digest(p), "shape": shape}
+        if not by_id and aggregate is None:
+            details[dev] = {"status": "missing", "candidate_npy_count": len(candidates),
+                            "missing_sequences": [r["sequence"] for r in tests]}
+            continue
+        sequence_ids = {r["sequence"] for r in tests}
+        extra = sorted(set(by_id) - sequence_ids)
+        if extra:
+            raise ValueError(f"{dev}: label IDs without matching test sequences: {extra}")
+        missing = sorted(sequence_ids - set(by_id)) if by_id else []
+        # Do not silently fall back from an incomplete per-sequence annotation set.
+        sequence_info = {}
+        offset = 0
         for row in tests:
-            n=row["frames"]
-            anomaly=int(y[offset:offset+n].sum())
-            row.update(normal_frames=n-anomaly, anomaly_frames=anomaly,
-                       label_status="binary_length_checked_order_assumed")
-            offset+=n
-        details[dev]={"status":"binary_length_checked_order_assumed",
-                      "file":p.name,"sha256":digest(p),"frames":expected,
-                      "anomaly_frames":int(y.sum()),"normal_frames":expected-int(y.sum())}
+            seq, n = row["sequence"], row["frames"]
+            agg_slice = aggregate[offset:offset+n] if aggregate is not None else None
+            offset += n
+            if by_id:
+                if seq not in by_id:
+                    continue
+                p = by_id[seq]
+                y, shape = load_binary_labels(p, n, f"{dev}/{seq}")
+                if agg_slice is not None and not np.array_equal(y, agg_slice):
+                    raise ValueError(f"{dev}/{seq}: per-sequence and device-wide labels disagree")
+                status = "sequence_id_binary_length_checked_order_assumed"
+                sequence_info[seq] = {"file": p.name, "sha256": digest(p), "shape": shape,
+                                      "frames": n, "anomaly_frames": int(y.sum())}
+            else:
+                y = agg_slice
+                status = "binary_length_checked_order_assumed"
+            anomaly = int(y.sum())
+            row.update(normal_frames=n-anomaly, anomaly_frames=anomaly, label_status=status)
+        complete = not missing
+        details[dev] = {
+            "status": "missing" if not complete else (
+                "sequence_id_binary_length_checked_order_assumed" if by_id
+                else "binary_length_checked_order_assumed"),
+            "format": "per_sequence_npy" if by_id else "device_wide_npy",
+            "missing_sequences": missing,
+            "sequence_labels": sequence_info,
+            "device_wide_label": aggregate_info,
+            "frames": expected,
+            "anomaly_frames": sum(r["anomaly_frames"] for r in tests) if complete else None,
+            "normal_frames": sum(r["normal_frames"] for r in tests) if complete else None,
+            "alignment_assumption": "label index follows lexicographic frame order; semantic alignment unverified",
+        }
     return details
 
 def profile(args, out):
@@ -313,6 +365,7 @@ def profile(args, out):
         report.append(f"| {k} | {v['sequences']} | {v['frames']} | {v['anomaly_frames']} |")
     report += ["","FPS and duration: unknown (frame files have no verified timestamps).",
                f"Missing test labels: {missing or 'none'}",
+               "Annotation formats: " + str({d: v.get("format", "missing") for d, v in annotations.items()}),
                f"Frame ordering/gap warnings: {gaps or 'none'}",
                "Label length/binary checks do not establish semantic alignment.",
                "Evaluation readiness: pending independent alignment/temporal validation."]
@@ -332,7 +385,7 @@ def add_parsers(sub):
     p=sub.add_parser("ipad-profile",help="Inspect extracted frame sequences and labels")
     p.add_argument("--devices",nargs="+",default=["S01","R01"])
     p.add_argument("--root")
-    p.add_argument("--labels-dir",help="Optional authorized external device-wide NPY labels")
+    p.add_argument("--labels-dir",help="Optional authorized external per-sequence or device-wide NPY labels")
     p.add_argument("--size-only",action="store_true",help="Skip per-file SHA-256 (not default)")
     p.add_argument("--decode-all",action="store_true",help="Fully decode every image")
     p.add_argument("--require-labels",action="store_true")
@@ -341,7 +394,7 @@ def execute(args):
     out=run_dir(args.cmd)
     print(f"Artifacts: {out}",flush=True)
     start=time.perf_counter()
-    version="0.2.0" if args.cmd=="ipad-fetch" else "0.2.1"
+    version="0.2.0" if args.cmd=="ipad-fetch" else "0.2.1.1"
     try:
         result=acquire(args,out) if args.cmd=="ipad-fetch" else profile(args,out)
         write_json(out/"gate.json",{"status":"PASS","version":version,

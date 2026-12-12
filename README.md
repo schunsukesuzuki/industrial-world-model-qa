@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.2.1
+# Industrial World Model QA — v0.2.1.1
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -56,7 +56,10 @@ The HF mirror stores a single ~8.92 GB ZIP, so the first download is the entire 
 
 The default subset is data/ipad/R01_S01/. Acquisition records the resolved HF revision, full archive SHA-256 and extracted file manifest (size, SHA-256); the profile checks the manifest and all file hashes by default. The archive reader rejects traversal, symlinks, duplicates and excessive extraction sizes. The profile groups frames by device/split/video folder, reads image headers for every frame, and decodes first/middle/last frames by default. Use --decode-all to validate all image decodes. Use --size-only only when explicitly accepting weaker verification.
 
-Outputs under artifacts/<UTC>_ipad-profile/: profile.json, sequences.csv, report.md and gate.json. The upstream evaluator reads device-wide frame_labels_<device>.npy arrays concatenated in lexicographic sequence order. This implementation checks shape, binary values, exact test-frame counts, and records the assumed ordering. If labels are absent, test normal/anomaly counts are unknown; --require-labels makes missing labels a failed gate. --labels-dir accepts separately acquired authorized NPY labels. Unexpected label layouts require inspection rather than guessed labels. Frame files alone do not establish FPS or duration; these remain null. No event/semantic annotation alignment is claimed. A structural PASS does not mean ready for anomaly evaluation or independent train/test leak checks.
+Outputs under artifacts/<UTC>_ipad-profile/: profile.json, sequences.csv, report.md and gate.json. The actual extracted IPAD mirror contains <device>/test_label/<sequence>.npy (confirmed by maintainer file listing: R01 15, S01 21). v0.2.1.1 matches exact sequence IDs and checks each vector's shape, binary values and frame count. Duplicate and extra IDs are rejected, missing IDs are reported, and device-wide frame_labels_<device>.npy remains supported. If both formats are present, corresponding vectors must agree. Label indices are assumed to follow lexicographic frame order; no semantic alignment claim is made. If labels are absent, test normal/anomaly counts are unknown; --require-labels makes missing labels a failed gate. --labels-dir accepts separately acquired authorized NPY labels. Re-profile existing data without downloading again:
+
+    docker compose exec -T lab python -m industrial_qa ipad-profile --devices S01 R01 --decode-all --require-labels
+ Unexpected label layouts require inspection rather than guessed labels. Frame files alone do not establish FPS or duration; these remain null. No event/semantic annotation alignment is claimed. A structural PASS does not mean ready for anomaly evaluation or independent train/test leak checks.
 
 The new implementation uses existing dependencies; no Compose rebuild is required for an existing bind-mounted checkout. See [versioned logs](docs/logs/README.md).
 
