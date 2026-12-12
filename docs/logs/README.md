@@ -12,3 +12,5 @@ These records capture target-machine validation, quantitative evidence, limitati
 | [v0.2.2](v0.2.2.md) | Train-only temporal dynamics | Implementation; real-data gate pending | 2026-12-12 |
 
 For future versions, use one Markdown file per version with: objective, environment/provenance, implementation, reproduction commands, run IDs, results, gate status, limitations, and decision/next step. Distinguish execution integrity from scientific hypothesis validation. Record only observed results; mark unverified items explicitly. Keep large artifacts, external data, credentials and machine-specific private paths out of the logs.
+
+For algorithm-bearing versions, include a mathematical or procedural specification tied to implementation, with assumptions, hyperparameters, validation conditions and limitations. Use GitHub-compatible fenced `math` blocks for display equations and dollar-plus-backtick delimiters for inline math. Preserve original execution evidence and distinguish retrospective documentation from new experimental results.
