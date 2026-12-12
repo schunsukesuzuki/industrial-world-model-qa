@@ -1,0 +1,86 @@
+# Target architecture — Industrial World Model QA
+
+Status: proposed target architecture; implementation baseline v0.2.2. This is an offline research system, not a deployed industrial control or safety system.
+
+## Logical data flow
+
+```mermaid
+flowchart TD
+    A[Authorized video data] --> B[Acquisition and provenance]
+    B --> C[Structural and label QA]
+    C --> D[Group split and frozen manifest]
+    D --> E[Train-only temporal analysis and sampling]
+    E --> F[Sequence-aware clips]
+    F --> G[Shared LeVJEPA encoder]
+    G --> H[Latent representations]
+    H --> I[Persistence and linear baselines]
+    H --> J[Lightweight latent predictor]
+    I --> K[Prediction residual scorer]
+    J --> K
+    F --> L[Motion and non-predictive baselines]
+    L --> M[Independent evaluator]
+    K --> M
+    D --> N[Held-out labels and split manifest]
+    N --> M
+    M --> O[Metrics uncertainty and failure analysis]
+    O --> P[Offline QA visualization]
+    Q[Experiment registry and gates] -.-> B
+    Q -.-> F
+    Q -.-> J
+    Q -.-> M
+```
+
+The split manifest governs access to data for fit, validation and test. The evaluation branch applies a frozen sampling policy and model; it does not route test labels or scores back into model training or threshold selection. Exploratory analyses already performed on official training data are documented separately from confirmatory comparisons.
+
+## Components and responsibilities
+
+| Layer | Responsibility | Planned interface | Current state |
+|---|---|---|---|
+| Acquisition | Revision, file manifest, usage note, hashes | Dataset subset + provenance | Implemented |
+| Structural QA | Video IDs, frame order, decode, label structure | Profile + gate JSON | Implemented; strict rerun pending |
+| Temporal analysis | Motion signal, ACF/FFT candidates | Per-sequence signals and report | Implemented; real-data run pending |
+| Sampling | Feasible clip policies, coverage and resource proxies | Versioned sampling policy | Next |
+| Dataset | Video-isolated clips, split enforcement, deterministic sampler | Clip tensor + metadata | Planned |
+| Representation | Locked upstream encoder/projector/SIGReg | Readout and optional patch features | Workshop only |
+| Dynamics | Causal latent forecasting, simple and learned predictors | Forecast + validity metadata | Planned |
+| Scoring | Residual, calibration and abstention | Frame-indexed scores and thresholds | Planned |
+| Independent QA | Frozen evaluation, metrics, uncertainty and negative controls | Score/label join and evidence report | Planned |
+| Research UI | Inspect timelines and representative failures | Offline HTML or lightweight local UI | Proposed, technology undecided |
+| Experiment record | Configs, hashes, seeds, environment and decisions | Run manifest + immutable artifacts | Partial |
+
+## Mathematical interfaces
+
+For a sequence with frame indices, a clip is a causal observation ending at index t. With clip length L and stride s:
+
+```math
+C_t=(I_{t-(L-1)s},\ldots,I_{t-s},I_t),\qquad z_t=E_\theta(C_t).
+```
+
+The first predictive experiment freezes the representation encoder and fits a lightweight predictor on normal train sequences. For horizon h in original frame intervals and a history of m readouts:
+
+```math
+\widehat z_{t+h}=g_\psi(z_t,z_{t-\delta},\ldots,z_{t-(m-1)\delta}).
+```
+
+A persistence predictor uses the most recent readout; a linear/ridge predictor is a mandatory comparator. A small MLP or causal temporal model is a candidate, not a selected architecture. Fit target/context construction only on legal windows in the same sequence. Explicitly distinguish observation stride s, embedding hop delta and horizon h. For initial tests, avoid context-target raw-frame overlap (h at least the target clip span in frame intervals plus one) or report overlap as a separate controlled experiment. Forecasts must use no images after t; the forecast error becomes available only when the target clip ending at t+h is observed.
+
+A candidate scoring rule is normalized squared error in a frozen latent feature space:
+
+```math
+r_{t+h}=\frac{1}{D}\|z_{t+h}-\widehat z_{t+h}\|_2^2.
+```
+
+Compare to motion-energy and non-predictive latent-distance baselines. The residual is not an anomaly probability. Any feature normalization, covariance regularization, thresholds or score fusion must be fitted on train/validation only and tested independently. No action-conditioned transition, causal intervention or counterfactual simulator is assumed: IPAD is observational video. The proposed world-model claim is restricted to learned predictive visual dynamics if supported by evidence.
+
+## Interfaces and invariants
+
+- Clip metadata: dataset revision/manifest digest, device, sequence, split, original frame indices, preprocessing version and input tensor layout. No cross-sequence padding or silent boundary crossing.
+- Representation artifact: encoder checkpoint digest, upstream commit, feature dimension, readout/patch selection and inference configuration.
+- Prediction artifact: target frame index, history indices, horizon, predictor ID, residual, valid/invalid status and reason. Warm-up or unscored frames remain missing, not normal.
+- Evaluation: join on exact dataset/device/sequence/frame identity; preserve original label convention and score direction. Compare models on common eligible frames and record coverage. Use separately versioned evaluator and immutable label/split manifests.
+- No network inference API or external LLM required. CPU reference and native MPS acceleration are separate execution environments; Docker has no direct MPS path.
+- Artifacts remain local by default. Report summaries and reproducible configuration in Git. Do not distribute restricted data, model weights or sensitive raw media.
+
+## Final deliverable
+
+A reproducible offline workflow from authorized data to independently checked temporal predictions and anomaly scores, with baseline comparisons and inspectable examples of failures. Independent QA means scoring/evaluation is logically isolated from fitting and calibration, not third-party certification. Production monitoring, realtime control, deployment SLAs, safety guarantees and commercial use are out of scope.

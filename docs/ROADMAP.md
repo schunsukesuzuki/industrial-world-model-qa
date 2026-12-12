@@ -1,0 +1,51 @@
+# Development roadmap
+
+Baseline: 2026-12-12 JST / v0.2.2. See [milestones](MILESTONES.md), [architecture](ARCHITECTURE.md) and [hypotheses](RESEARCH_HYPOTHESES.md).
+
+## Scope and sequencing
+
+Build from verified data and inexpensive controls toward a lightweight predictive visual model and independent anomaly-evaluation harness. Use IPAD S01 (synthetic) and R01 (real) initially, the locked LeVJEPA-Tiny workshop components, and Mac Studio CPU/native MPS where validated. Expand devices or datasets only after the core pipeline is defensible. No production service, commercial license clearance, or safety certification is implied.
+
+| Version | Scope | Status / exit evidence |
+|---|---|---|
+| v0.1.0 | Research environment | Docker CPU PASS reported; native MPS unverified |
+| v0.1.1 | Locked LeVJEPA workshop | Synthetic and Walking Tours CPU PASS reported; scientific quality untested |
+| v0.2.0 | IPAD acquisition | Subset available and manifest verification reported; standalone acquisition gate not supplied |
+| v0.2.1 | Structural profiling | 150 sequences / 24,402 frames reported; original strict label gate FAIL |
+| v0.2.1.1 | Per-sequence label parser | Implemented; updated strict gate and unit-test results pending |
+| v0.2.2 | Train-only temporal dynamics | Implemented; real-data ACF/FFT results pending |
+| v0.2.3 | Temporal sampling design | Next: compare 16 clip/stride settings, feasible coverage, aliasing proxies, cost and Pareto set |
+| v0.3.0 | Sequence-aware Video Dataset / DataLoader | Manifest-backed deterministic clips, no crossing video boundaries |
+| v0.3.1 | Split isolation and leakage QA | Video-grouped validation split, duplicate-content audit, frozen split manifest |
+| v0.3.2 | Experiment tracking | Stable run IDs, immutable configs, split/model hashes and comparable result records |
+| v0.4.0 | Random ViT-Tiny representation | Fixed-seed untrained encoder, reproducible full-token embeddings |
+| v0.4.1 | Anomaly baselines | Motion/pixel and frozen random-feature scores with common evaluation interface |
+| v0.5.0 | Industrial self-supervised representation | Train LeVJEPA-Tiny on normal training clips only; numerical and anti-collapse diagnostics |
+| v0.5.1 | Representation assessment | Held-out invariance, covariance/effective rank, temporal sensitivity and compute |
+| v0.6.0 | Latent dynamics baseline | Persistence and linear/ridge prediction of future embeddings |
+| v0.6.1 | Lightweight latent predictor | Small learned temporal predictor, compared with identical horizon and frozen encoder |
+| v0.6.2 | Predictive anomaly score | Forecast residual, validation-only normalization and thresholds; optional score ablation |
+| v0.7.0 | Sim-to-real transfer | Synthetic-only, real-only and synthetic-pretrain/real-adapt matched-budget comparison |
+| v0.7.1 | Robustness and ablations | Sampling, regularization, horizon, adaptation and perturbation checks |
+| v0.8.0 | Independent QA and locked test evaluation | Replayable scorer/evaluator, uncertainty, frame and event metrics, failure cases |
+| v0.8.1 | Resource and portability evaluation | CPU/native MPS where supported, latency/memory/throughput with explicit scope |
+| v0.9.0 | Integrated research demo | Offline sequence timeline, score, threshold, evidence and abstention visualization |
+| v1.0.0 | Research release | Reproducibility bundle, documented negative results, limitations and non-commercial scope |
+
+Versions after v0.4.1 are proposed planning allocations, not implementation commitments. Prefer the simplest adequate baseline; do not introduce large models, orchestration infrastructure or a service layer merely to satisfy a version number. Changes to version allocations require a recorded decision.
+
+## v0.2.3 immediate work
+
+Compare clip lengths 4, 8, 16, 32 and strides 1, 2, 4, 8. Use train sequences and v0.2.2 artifacts; verify source provenance and configuration. Evaluate valid window coverage for short videos, span relative to accepted period candidates, stride-related loss of temporal signal and aliasing risk, sparse/full patch token budgets and an attention-cost proxy. Report no-period/insufficient-data cases, per-device distributions and Pareto candidates rather than assuming one universal winner. Do not claim empirical information retention from a formula alone: specify and measure a proxy, its reconstruction assumptions and limitations. Freeze a candidate policy before downstream validation; if evidence is inconclusive, retain the workshop 8/2 baseline as an explicitly unvalidated comparator, not an optimum.
+
+## Dependency and decision rules
+
+- Data rights and structural integrity precede use; updated label and semantic-alignment verification must precede scored anomaly evaluation.
+- Train-only exploratory dynamics may proceed independently of missing test labels; no test-derived sampling or thresholds.
+- v0.3.1 defines the downstream split lock. Earlier exploratory analyses may include all official train videos; report that exposure and do not claim an untouched validation cohort for those exploratory choices. For confirmatory selection rerun train-only fitting under the locked split or use a fresh held-out cohort.
+- Compare non-predictive and predictive baselines before increasing model capacity.
+- Gate failures, abstentions and null results are valid outcomes. Record corrective decisions or stop the branch rather than inventing improvements.
+- Phys-AD is a possible later external validation dataset, contingent on rights, compatible labels and an independent protocol. Do not conflate cross-dataset testing with IPAD sim-to-real.
+- No hard calendar deadlines or assumed compute budgets beyond the actual target-machine constraints. Measure before scaling.
+
+See [versioned logs](logs/README.md) for historical evidence and [milestones](MILESTONES.md) for phase exit conditions.

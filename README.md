@@ -2,6 +2,10 @@
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
+## Research plan and architecture
+
+See the [research documentation index](docs/README.md) for the [roadmap](docs/ROADMAP.md), [target architecture](docs/ARCHITECTURE.md), [research hypotheses](docs/RESEARCH_HYPOTHESES.md), [common development rules](docs/DEVELOPMENT_RULES.md) and [milestones](docs/MILESTONES.md). The documents distinguish the proposed final system from observed implementation and execution evidence. The [versioned development logs](docs/logs/README.md) remain the record of actual experiments.
+
 ## Quick start — Apple Silicon / Docker Desktop
 
 From the extracted repository directory:
