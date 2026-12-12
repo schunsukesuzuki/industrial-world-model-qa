@@ -1,0 +1,22 @@
+workshop_frames.pt
+
+# Research data and artifacts
+/data/*
+!/data/.gitkeep
+/artifacts/*
+!/artifacts/.gitkeep
+/vendor/*
+!/vendor/.gitkeep
+
+# Model weights and caches
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Local environments
+.venv*/
+.env
+__pycache__/
+.pytest_cache/
+.DS_Store
