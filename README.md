@@ -1,0 +1,114 @@
+# Industrial World Model QA — v0.1.1
+
+A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). No anomaly benchmark or IPAD data is included yet.
+
+## Quick start — Apple Silicon / Docker Desktop
+
+From the extracted repository directory:
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+docker compose ps
+docker compose logs lab
+```
+
+JupyterLab is accessible on `http://127.0.0.1:8888` with the token printed in the logs. The port is bound to loopback only. Docker Desktop: allocate about 8 CPU cores and 16–24 GB RAM as a starting point (not required or measured). No Rosetta, NVIDIA runtime, or distributed setup is needed. If port 8888 is occupied, change `LAB_PORT` in `.env`.
+
+### v0.1.0 — environment gate (CPU)
+
+```bash
+docker compose exec -T lab python -m pytest -q
+docker compose exec -T lab python -m industrial_qa smoke --device cpu
+```
+
+### v0.1.1 — official model components, synthetic integration smoke
+
+```bash
+docker compose exec -T lab python -m industrial_qa fetch-upstream
+docker compose exec -T lab python -m industrial_qa workshop --device cpu --source synthetic --steps 5 --batch-size 4
+```
+
+`fetch-upstream` clones the official repository into `vendor/LeVJEPA`, checks the expected layout and records the exact commit in `upstream.lock.json`. The initial checkout follows main unless `--ref <full-commit-sha>` is passed. Commit the generated lock file to your own repository for repeatability; the vendor directory is ignored. Subsequent runs reject a different HEAD or tracked modifications. Internet access is required on first setup. If upstream layout changes, the fetch or import deliberately fails rather than silently substituting a different architecture.
+
+The synthetic run uses a generated moving square, not Walking Tours, and is strictly an integration test.
+
+### v0.1.1 — real workshop data (CPU)
+
+Review the original dataset and video usage conditions before download/use. The authors publish a decoded frame cache (~300 MB) for their workshop. No video or dataset is bundled here.
+
+```bash
+docker compose exec -T lab python -m industrial_qa workshop --device cpu --source walking-tours --steps 5 --batch-size 4
+```
+
+The first real-data run resolves the dataset commit via Hugging Face, downloads `workshop_frames.pt` and logs the revision and SHA-256. To repeat the same data, use `--dataset-revision <recorded-sha>`. Alternatively place a trusted NCHW uint8 tensor file in `data/` and specify `--frames data/workshop_frames.pt`; its SHA-256 is recorded, but the user is responsible for its provenance. `torch.load(..., weights_only=True)` is used.
+
+## Native macOS MPS — actual GPU training
+
+Docker Desktop runs Linux in a VM. PyTorch MPS requires native macOS. The same code and shared project directory are used; do not expect `--device mps` to work inside Compose. No host service or network bridge is required. JupyterLab can remain running in Compose while training runs on the host.
+
+Use native arm64 Python 3.12 (e.g. the existing environment's interpreter if appropriate; a separate venv is recommended):
+
+```bash
+python3.12 -m venv .venv-mps
+source .venv-mps/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip check
+export PYTHONPATH="$PWD/src"
+export HF_HOME="$PWD/data/hf-cache"
+export MPLBACKEND=Agg
+unset PYTORCH_ENABLE_MPS_FALLBACK
+python -m industrial_qa smoke --device mps
+python -m industrial_qa fetch-upstream
+python -m industrial_qa workshop --device mps --source synthetic --steps 5 --batch-size 4
+python -m industrial_qa workshop --device mps --source walking-tours --steps 20 --batch-size 8
+```
+
+The official augmentation module runs on CPU by default on MPS (ROIAlign portability), while encoder/projector/SIGReg/optimizer execute on MPS. This explicit split is recorded. Use `--view-device mps` to test full MPS augmentation separately, with fallback disabled. If an operation is unsupported, inspect the failed gate; no automatic CPU fallback is enabled by this project. Avoid running large CPU and MPS experiments concurrently on unified memory. All suggested step counts/batches are starting points, not timings or guarantees.
+
+After the small real-data runs pass, increase steps gradually. The upstream workshop default is 1000 steps, batch 128; matching the recipe does not imply matching the paper's accuracy or runtime. Smaller batches change SIGReg statistics.
+
+## Model and scope
+
+The runner imports the official `Encoder`, `Projector`, `SIGReg`, `ViewBuilder` directly from a locked upstream checkout. It adapts the notebook training loop into a CLI with per-step checks, checkpoint output and experiment metadata. It is not a claim that every notebook visualization cell was reproduced unchanged.
+
+| Setting | Value |
+|---|---|
+| Encoder | ViT-Tiny, 192 dim, 12 layers, 3 heads |
+| Patch / input | 16 / 112 global, 48 local |
+| Clip | 8 frames, stride 2 |
+| Views | 1 global + 4 local |
+| Token keep | 5 global / 1 local per-frame budget, IID |
+| Projector | 192 → 1024 → 128 |
+| Loss | global-local MSE + 0.06 × SIGReg (both sides receive gradients) |
+| Optimizer | AdamW, lr 1e-4, weight decay 0.04 |
+| Default | 5 steps, batch 4, seed 0 |
+
+## Artifacts / gates
+
+Every invocation creates `artifacts/<UTC timestamp>_<command>/`.
+
+- `environment.json`: OS, architecture, Python, PyTorch, backend, pip freeze.
+- `experiment.json`: locked upstream commit, resolved settings and data provenance (workshop).
+- `metrics.jsonl`: per-step losses, gradient norm and wall time (workshop).
+- `checkpoint.pt`: model state and (workshop) optimizer state, loaded back on CPU for tensor equality.
+- `loss.png`: loss curve (workshop).
+- `gate.json`: PASS/FAIL with metrics, or error/traceback. Missing file means incomplete run (e.g. process killed).
+
+PASS means finite loss/gradients/parameters, nonzero aggregate gradient, parameter update, checkpoint integrity and (workshop) finite full-token eval embeddings. It does not demonstrate representation quality, lack of collapse, or industrial anomaly detection. The default synthetic run and real-data run must be distinguished when reporting evidence.
+
+## Validation status at delivery
+
+Five unit tests and the generic CPU smoke passed in the build environment. Docker build, native MPS and official workshop execution remain **unverified** because the build environment had no Docker executable or direct GitHub access. No model weights or benchmark results are fabricated. Top-level dependency versions are pinned; the complete installed dependency set is recorded by pip freeze, not prelocked with hashes. The upstream lock is generated on the first successful fetch, not shipped with a guessed hash.
+
+## Sources / licenses
+
+- Official code and workshop: https://github.com/MLO-lab/LeVJEPA
+- Notebook: https://github.com/MLO-lab/LeVJEPA/blob/main/notebooks/training_workshop.ipynb
+- Frame cache: https://huggingface.co/datasets/galilai-group/levjepa-workshop
+- MPS: https://docs.pytorch.org/docs/stable/notes/mps.html
+
+Use this sample for non-commercial research. Upstream has its own license terms (including non-commercial terms for adapted code as described by upstream); inspect the actual locked checkout's licenses and dataset conditions separately before reuse or redistribution. This archive includes only the wrapper and generated synthetic sample code, not upstream code or dataset files. Non-commercial intent alone does not grant rights to redistribute data.
+
+Stop the service: `docker compose down`.

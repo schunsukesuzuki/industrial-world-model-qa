@@ -1,0 +1,23 @@
+services:
+  lab:
+    build: .
+    platform: linux/arm64
+    init: true
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      PYTHONPATH: /workspace/src
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: ${CPU_THREADS:-4}
+      MKL_NUM_THREADS: ${CPU_THREADS:-4}
+      HF_HOME: /workspace/data/hf-cache
+    ports:
+      - "127.0.0.1:${LAB_PORT:-8888}:8888"
+    shm_size: 1gb
+    command: ["python", "-m", "jupyterlab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--ServerApp.root_dir=/workspace"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8888),2).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 10

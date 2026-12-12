@@ -1,0 +1,13 @@
+# Minimal workshop dependencies, not the full upstream training environment.
+torch==2.11.0
+torchvision==0.26.0
+numpy==2.2.6
+einops==0.8.2
+pillow==12.2.0
+pylance==6.0.0
+pyarrow==20.0.0
+huggingface-hub==0.36.0
+matplotlib==3.10.8
+jupyterlab==4.5.3
+ipykernel==7.1.0
+pytest==8.4.2
