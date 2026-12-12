@@ -1,13 +1,13 @@
-# Industrial World Model QA — v0.1.1
+# Industrial World Model QA — v0.2.1
 
-A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). No anomaly benchmark or IPAD data is included yet.
+A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
 ## Quick start — Apple Silicon / Docker Desktop
 
 From the extracted repository directory:
 
 ```bash
-cp .env.example .env
+# Optional: create .env with LAB_PORT=8888 and CPU_THREADS=4 if needed
 docker compose up -d --build
 docker compose ps
 docker compose logs lab
@@ -42,6 +42,23 @@ docker compose exec -T lab python -m industrial_qa workshop --device cpu --sourc
 ```
 
 The first real-data run resolves the dataset commit via Hugging Face, downloads `workshop_frames.pt` and logs the revision and SHA-256. To repeat the same data, use `--dataset-revision <recorded-sha>`. Alternatively place a trusted NCHW uint8 tensor file in `data/` and specify `--frames data/workshop_frames.pt`; its SHA-256 is recorded, but the user is responsible for its provenance. `torch.load(..., weights_only=True)` is used.
+
+
+## v0.2.0 / v0.2.1 — IPAD data acquisition and profiling
+
+Review the [original project](https://ljf1113.github.io/IPAD_VAD/) and obtain or confirm permission for your intended use before acquiring the dataset. The [HF mirror](https://huggingface.co/datasets/MSherbinii/ipad-industrial-anomaly) is a third-party upload and does not provide an explicit dataset license; the project website's license is not a dataset license. The CLI requires a usage note; this is a provenance record, not a grant of rights. No data or weights should be committed.
+
+The HF mirror stores a single ~8.92 GB ZIP, so the first download is the entire archive; only requested devices are extracted. Leave sufficient free space for both cache and selected uncompressed data. Default selection is S01 and R01 (synthetic/real conveyor). Existing destinations are not overwritten. For an authorized ZIP acquired separately, use --archive and --source-note.
+
+    docker compose exec -T lab python -m pytest -q
+    docker compose exec -T lab python -m industrial_qa ipad-fetch --devices S01 R01 --usage-note "REPLACE with actual reviewed permission or terms"
+    docker compose exec -T lab python -m industrial_qa ipad-profile --devices S01 R01
+
+The default subset is data/ipad/R01_S01/. Acquisition records the resolved HF revision, full archive SHA-256 and extracted file manifest (size, SHA-256); the profile checks the manifest and all file hashes by default. The archive reader rejects traversal, symlinks, duplicates and excessive extraction sizes. The profile groups frames by device/split/video folder, reads image headers for every frame, and decodes first/middle/last frames by default. Use --decode-all to validate all image decodes. Use --size-only only when explicitly accepting weaker verification.
+
+Outputs under artifacts/<UTC>_ipad-profile/: profile.json, sequences.csv, report.md and gate.json. The upstream evaluator reads device-wide frame_labels_<device>.npy arrays concatenated in lexicographic sequence order. This implementation checks shape, binary values, exact test-frame counts, and records the assumed ordering. If labels are absent, test normal/anomaly counts are unknown; --require-labels makes missing labels a failed gate. --labels-dir accepts separately acquired authorized NPY labels. Unexpected label layouts require inspection rather than guessed labels. Frame files alone do not establish FPS or duration; these remain null. No event/semantic annotation alignment is claimed. A structural PASS does not mean ready for anomaly evaluation or independent train/test leak checks.
+
+The new implementation uses existing dependencies; no Compose rebuild is required for an existing bind-mounted checkout. See [versioned logs](docs/logs/README.md).
 
 ## Native macOS MPS — actual GPU training
 
@@ -100,7 +117,7 @@ PASS means finite loss/gradients/parameters, nonzero aggregate gradient, paramet
 
 ## Validation status at delivery
 
-Five unit tests and the generic CPU smoke passed in the build environment. Docker build, native MPS and official workshop execution remain **unverified** because the build environment had no Docker executable or direct GitHub access. No model weights or benchmark results are fabricated. Top-level dependency versions are pinned; the complete installed dependency set is recorded by pip freeze, not prelocked with hashes. The upstream lock is generated on the first successful fetch, not shipped with a guessed hash.
+Five unit tests and the generic CPU smoke passed in the build environment. The original build-environment record predates target-machine execution. Docker and both CPU workshop runs later passed on Mac Studio; see docs/logs. Native MPS remains unverified. No model weights or benchmark results are fabricated. Top-level dependency versions are pinned; the complete installed dependency set is recorded by pip freeze, not prelocked with hashes. The upstream lock is generated on the first successful fetch, not shipped with a guessed hash.
 
 ## Sources / licenses
 

@@ -7,4 +7,7 @@ These records capture target-machine validation, quantitative evidence, limitati
 | [v0.1.0](v0.1.0.md) | ARM64 Docker research infrastructure | CPU PASS; native MPS pending | 2026-12-12 |
 | [v0.1.1](v0.1.1.md) | Upstream LeVJEPA-Tiny workshop | Synthetic and real-video CPU PASS; scientific validation pending | 2026-12-12 |
 
+| [v0.2.0](v0.2.0.md) | IPAD acquisition and integrity | Implementation; real-data gate pending | 2026-12-12 |
+| [v0.2.1](v0.2.1.md) | Structural dataset profiling | Implementation; real-data gate pending | 2026-12-12 |
+
 For future versions, use one Markdown file per version with: objective, environment/provenance, implementation, reproduction commands, run IDs, results, gate status, limitations, and decision/next step. Distinguish execution integrity from scientific hypothesis validation. Record only observed results; mark unverified items explicitly. Keep large artifacts, external data, credentials and machine-specific private paths out of the logs.

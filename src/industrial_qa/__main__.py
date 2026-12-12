@@ -116,7 +116,10 @@ def main():
     w=sub.add_parser('workshop'); w.add_argument('--device',choices=['cpu','mps'],default='cpu'); w.add_argument('--view-device',choices=['cpu','mps'])
     w.add_argument('--source',choices=['synthetic','walking-tours'],default='synthetic'); w.add_argument('--frames'); w.add_argument('--dataset-revision')
     for name in ('steps','batch-size','seed','cpu-threads'): w.add_argument('--'+name,type=int)
+    from .ipad import add_parsers, execute
+    add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-fetch','ipad-profile'): execute(a); return
     if a.cmd=='fetch-upstream': print(fetch_upstream(a.ref)); return
     if a.cmd=='workshop' and a.device=='mps' and a.view_device is None: a.view_device='cpu'
     if a.cmd=='workshop' and a.source=='synthetic' and (a.frames or a.dataset_revision): p.error('Frame options require walking-tours source')
