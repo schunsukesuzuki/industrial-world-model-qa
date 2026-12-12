@@ -1,0 +1,10 @@
+# Versioned development logs
+
+These records capture target-machine validation, quantitative evidence, limitations, and decisions for each implementation version. The original [delivery history](../development_history.md) and [build-environment validation](../validation.json) remain separate historical records.
+
+| Version | Scope | Status | Date (JST) |
+|---|---|---|---|
+| [v0.1.0](v0.1.0.md) | ARM64 Docker research infrastructure | CPU PASS; native MPS pending | 2026-12-12 |
+| [v0.1.1](v0.1.1.md) | Upstream LeVJEPA-Tiny workshop | Synthetic and real-video CPU PASS; scientific validation pending | 2026-12-12 |
+
+For future versions, use one Markdown file per version with: objective, environment/provenance, implementation, reproduction commands, run IDs, results, gate status, limitations, and decision/next step. Distinguish execution integrity from scientific hypothesis validation. Record only observed results; mark unverified items explicitly. Keep large artifacts, external data, credentials and machine-specific private paths out of the logs.
