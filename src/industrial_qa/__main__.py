@@ -144,7 +144,10 @@ def main():
     concentration.add_parsers(sub)
     from . import sigreg_ablation
     sigreg_ablation.add_parsers(sub)
+    from . import sigreg_ecf
+    sigreg_ecf.add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-sigreg-ecf','ipad-sigreg-ecf-verify'): sigreg_ecf.execute(a); return
     if a.cmd in ('ipad-sigreg-ablation','ipad-sigreg-ablation-verify'): sigreg_ablation.execute(a); return
     if a.cmd in ('ipad-concentration','ipad-concentration-verify'): concentration.execute(a); return
     if a.cmd in ('ipad-train','ipad-train-verify'): training.execute(a); return
