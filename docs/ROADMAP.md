@@ -40,9 +40,9 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.8.0 | Independent QA and locked test evaluation | 291 tests, independent fit-only audit and standalone verification PASS; artificial frame/event fixture PASS; official test remains locked |
 | v0.8.1 | Resource and portability evaluation | 302 tests, Docker CPU resource/QA timing, sealed replay, float32 parity and standalone verification PASS; native MPS unverified |
 | v0.9.0 | Integrated research demo | 319 tests, demo generation and standalone verification PASS; initial browser rendering observed; interactive smoke check unreported |
-| v1.0.0 | Research release | Reproducibility bundle, documented negative results, limitations and non-commercial scope |
+| v1.0.0 | Research release | Implemented local source archive, manifest, aggregate evidence and replay verifier; target execution pending; scientific gate remains locked |
 
-Versions after v0.9.0 are proposed planning allocations, not implementation commitments. Prefer the simplest adequate baseline; do not introduce large models, orchestration infrastructure or a service layer merely to satisfy a version number. Changes to version allocations require a recorded decision.
+v1.0.0 is the final planned engineering milestone; scientific evaluation remains a separate future research program. Prefer the simplest adequate baseline; do not introduce large models, orchestration infrastructure or a service layer merely to satisfy a version number. Changes to version allocations require a recorded decision.
 
 ## v0.2.3 immediate work
 

@@ -13,7 +13,7 @@ Status: proposed, not confirmed. Hypotheses are falsifiable comparisons; impleme
 | H5 | Synthetic pretraining followed by real adaptation improves real-device data efficiency | Real-only versus synthetic-only versus synthetic-to-real using matched real data and controlled compute | No gain in real-domain performance or negative transfer |
 | H6 | Lightweight settings offer a useful accuracy/resource trade-off on the target hardware | Frozen comparable pipelines, measured latency/memory/throughput versus model quality | Apparent quality gain depends on unbounded resource increase, or resource saving destroys performance |
 
-H1 is exploratory in v0.2.2; its ACF/FFT agreement heuristic alone is not a calibrated significance test. H2–H6 are planned. Expected directions are hypotheses, not acceptance guarantees.
+H1 is exploratory in v0.2.2; its ACF/FFT agreement heuristic alone is not a calibrated significance test. H2–H6 were planned at the initial baseline; see the v1.0.0 findings matrix for observed outcomes. Expected directions are hypotheses, not acceptance guarantees.
 
 ## Data and split policy
 
@@ -80,4 +80,8 @@ Before confirmatory test, register a primary metric per hypothesis, baseline, di
 
 The initial transfer comparison uses frozen causal latent arrays and a small displacement predictor only. Match total updates for three primary arms and real-update exposure for a fourth control. Fit-video exclusion is not end-to-end holdout; encoder transfer and distinct real-video sample efficiency remain separate unanswered questions. No scientific validation or threshold approval is implied. See [v0.7.0 protocol](logs/v0.7.0.md).
 
-H5 v0.7.1: 9-condition unweighted mean median gains vs real-only at k=3/7/15 are +.0141/+ .0704/+.0324 percent (respectively); no consistent low-data transfer advantage overall. Some representation-specific small gains, descriptive only. Context direction outperforms intercept-only in all nine at k=7 seed=17; not evidence of synthetic transfer alone. Engineering verification PASS; independent scientific evaluation pending.
+H5 v0.7.1: 9-condition unweighted mean median gains vs real-only at k=3/7/15 are +.0141/+.0704/+.0324 percent (respectively); no consistent low-data transfer advantage overall. Some representation-specific small gains, descriptive only. Context direction outperforms intercept-only in all nine at k=7 seed=17; not evidence of synthetic transfer alone. Engineering verification PASS; independent scientific evaluation pending.
+
+## v1.0.0 synthesis
+
+[Research release findings](RESEARCH_RELEASE.md) maps H1–H6 to the observed evidence, including adverse and inconclusive results. No hypothesis has been confirmed by an independent locked-test study. Engineering replay does not constitute scientific acceptance.

@@ -1,6 +1,6 @@
 # Target architecture — Industrial World Model QA
 
-Status: proposed target architecture; implementation baseline v0.2.2. This is an offline research system, not a deployed industrial control or safety system.
+Status: historical proposed architecture (v0.2.2 baseline), with observed v1.0.0 implementation mapping below. This is an offline research system, not a deployed industrial control or safety system.
 
 ## Logical data flow
 
@@ -93,6 +93,10 @@ Compare to motion-energy and non-predictive latent-distance baselines. The resid
 
 ## Final deliverable
 
-A reproducible offline workflow from authorized data to independently checked temporal predictions and anomaly scores, with baseline comparisons and inspectable examples of failures. Independent QA means scoring/evaluation is logically isolated from fitting and calibration, not third-party certification. Production monitoring, realtime control, deployment SLAs, safety guarantees and commercial use are out of scope.
+Target: a reproducible offline workflow from authorized data to independently checked temporal predictions and anomaly scores, with baseline comparisons and inspectable examples of failures. Independent QA means scoring/evaluation is logically isolated from fitting and calibration, not third-party certification. Production monitoring, realtime control, deployment SLAs, safety guarantees and commercial use are out of scope.
 
 - v0.6.2: nested outer/inner video exclusion, three residual methods, median/MAD and empirical rank normalization, equal-horizon aggregation and method agreement. No held-out calibration.
+
+## v1.0.0 observed implementation mapping
+
+See [release findings](RESEARCH_RELEASE.md) for the implemented pipeline, algorithm and boundaries. Data acquisition, structural QA, sampling and group-aware loaders are implemented; original strict exact-overlap gate failed and derived quarantine gate passed, human near-review remains pending. Frozen representation and predictor experiments, nested residual diagnostics, transfer and robustness, independent fit-only score audit, CPU resource evaluation and offline evidence dashboard executed successfully. Real frame/event anomaly scoring, threshold calibration, independent held-out evaluation and production inference are not implemented as validated workflows. The release packet snapshots source and aggregate results; it does not train or distribute weights or data.

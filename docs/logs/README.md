@@ -44,3 +44,5 @@ For algorithm-bearing versions, include a mathematical or procedural specificati
 [v0.8.1 — Resource and portability](v0.8.1.md): 302 tests, Docker CPU resource run and standalone verification PASS; native MPS unverified.
 
 [v0.9.0 — Integrated research demo](v0.9.0.md): 319 tests, generation and standalone verification PASS; initial browser rendering observed; interactive smoke check unreported.
+
+[v1.0.0 — Research release](v1.0.0.md): implementation complete; target generation and standalone verification pending; scientific gate locked.

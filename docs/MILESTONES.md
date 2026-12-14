@@ -103,3 +103,5 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 - v0.9.0 integrated offline research dashboard implementation; target execution, artifact verification and browser visual check pending; scientific test remains locked.
 
 - v0.9.0: 319 tests, demo generation and standalone artifact verification PASS; initial browser-rendered PDF observed. Interactive selector/button smoke check unreported, scientific test locked; release preparation next.
+
+- v1.0.0 local release packet implementation: source snapshot, aggregate evidence, reproducibility and limitations; target generation and standalone verification pending. No scientific, MPS, full browser-interaction or redistribution clearance.
