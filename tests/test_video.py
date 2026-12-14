@@ -105,3 +105,28 @@ def test_bad_policy(value):
 
 def test_policy():
     assert policy_arg("8/1")== (8,1)
+
+
+def test_sampling_reference(tmp_path):
+    from industrial_qa.video import sampling_reference
+    root=fixture(tmp_path)
+    meta=json.loads((root/"provenance.json").read_text())
+    groups=list(ordered_train_groups(root/"dataset",["R01","S01"]))
+    run=tmp_path/"sampling"; run.mkdir()
+    result=dict(devices=["R01","S01"],test_sequences_analyzed=0,
+                train_sequences=6,train_frames=34,
+                policies=[dict(device=d,length=3,stride=2,eligible_windows=7,
+                               eligible_sequences=2,sequences=3) for d in ("R01","S01")])
+    (run/"experiment.json").write_text(json.dumps(dict(version="0.2.3",config=dict(source=meta,split="train"))))
+    (run/"sampling.json").write_text(json.dumps(result))
+    (run/"gate.json").write_text(json.dumps(dict(status="PASS",version="0.2.3",**result)))
+    index,info=sampling_reference(run,meta,["R01","S01"],groups)
+    assert index[("R01",3,2)]["eligible_windows"]==7 and info["run"]=="sampling"
+    out=tmp_path/"out"; out.mkdir()
+    args=SimpleNamespace(devices=["R01","S01"],root=str(root),policies=[(3,2)],
+                         size=16,batch_size=4,workers=0,batches=1,seed=42,sampling_run=str(run))
+    assert all(r["sampling_reference_match"] for r in analyze(args,out)["policies"])
+    result["policies"][0]["eligible_windows"]=8
+    (run/"sampling.json").write_text(json.dumps(result))
+    (run/"gate.json").write_text(json.dumps(dict(status="PASS",version="0.2.3",**result)))
+    with pytest.raises(ValueError,match="window mismatch"): analyze(args,out)
