@@ -41,7 +41,7 @@ The split manifest governs access to data for fit, validation and test. The eval
 | Temporal analysis | Motion signal, ACF/FFT candidates | Per-sequence signals and report | Implemented; real-data run pending |
 | Sampling | Feasible clip policies, coverage and resource proxies | Versioned sampling policy | Next |
 | Dataset | Video-isolated clips, split enforcement, deterministic sampler | Clip tensor + metadata | Planned |
-| Representation | Locked upstream encoder/projector/SIGReg | Readout and patch features | v0.4.0 frozen random extraction and artifact verification PASS; v0.4.0.1 read-only covariance decomposition implemented |
+| Representation | Locked upstream encoder/projector/SIGReg | Readout and patch features | v0.4.0 frozen random extraction and artifact verification PASS; v0.4.0.1 read-only covariance decomposition and artifact verification PASS |
 | Dynamics | Causal latent forecasting, simple and learned predictors | Forecast + validity metadata | Planned |
 | Scoring | Residual, calibration and abstention | Frame-indexed scores and thresholds | Planned |
 | Independent QA | Frozen evaluation, metrics, uncertainty and negative controls | Score/label join and evidence report | Planned |

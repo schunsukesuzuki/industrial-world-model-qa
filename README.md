@@ -204,4 +204,4 @@ Bounded fit-only full-token inference using the locked upstream LeVJEPA Encoder,
 
 ## v0.4.0.1 — Latent covariance decomposition
 
-Read-only decomposition of sealed v0.4.0 readouts and frame-mean patch features into within/between-device sample covariance, device-specific effective rank and global PC1 attribution. Reversal distances joined by explicit clip identity. No new model inference or raw image decoding. See [algorithm and commands](docs/logs/v0.4.0.1.md). Implementation; target-machine execution pending. Comparative QA remains blocked.
+Read-only decomposition of sealed v0.4.0 readouts and frame-mean patch features into within/between-device sample covariance, device-specific effective rank and global PC1 attribution. Reversal distances joined by explicit clip identity. No new model inference or raw image decoding. See [algorithm and commands](docs/logs/v0.4.0.1.md). 106 tests, covariance decomposition (0.978 s) and independent artifact verification (40.85 ms) PASS. Between-device trace fractions 97.55% readout and 98.38% frame-mean patch. Comparative QA remains blocked.
