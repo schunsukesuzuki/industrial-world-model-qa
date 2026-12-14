@@ -58,7 +58,7 @@ def endpoints(a):
                 between_trace_fraction=a["after"]["between_trace_fraction"],within_cka=a["cka_within"])
 
 
-def run_arm(weight,cfg,raw,batches,labels,r0,z0,f0,rev0,source,parent,ts,out):
+def run_arm(weight,cfg,raw,batches,labels,r0,z0,f0,rev0,source,parent,ts,out,*,tag=None):
     # Match v0.5.0 initialization order, even for the zero-weight control.
     torch.set_num_threads(cfg["cpu_threads"])
     torch.manual_seed(cfg["seed"])
@@ -74,10 +74,10 @@ def run_arm(weight,cfg,raw,batches,labels,r0,z0,f0,rev0,source,parent,ts,out):
     if initial!=(ts["initial_encoder_sha256"],ts["initial_projector_sha256"]):
         raise ValueError("Initial state mismatch")
     views=ViewBuilder(num_local=cfg["num_locals"],global_size=112,local_size=48,
-                      global_scale=(.8,1.),local_scale=(.02,.4))
+                      global_scale=(.8,1.),local_scale=tuple(cfg.get('local_scale',(.02,.4))))
     sigreg=SIGReg()
     rng_before=torch.get_rng_state().clone()
-    tag="lambda_"+str(int(round(weight*100))).zfill(3)
+    tag=tag or "lambda_"+str(int(round(weight*100))).zfill(3)
     temp=out/(tag+"_work"); temp.mkdir()
     start=time.perf_counter()
     opt,history=tr.train(enc,proj,views,sigreg,raw,batches,cfg,temp)

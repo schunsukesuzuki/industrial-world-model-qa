@@ -1,6 +1,6 @@
 [project]
 name = "industrial-world-model-qa"
-version = "0.5.0.3"
+version = "0.5.0.4"
 requires-python = ">=3.12,<3.14"
 description = "Reproducible non-commercial LeVJEPA workshop research harness"
 [tool.pytest.ini_options]
