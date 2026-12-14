@@ -192,4 +192,4 @@ SOURCE=artifacts/20261214T061338710202Z_ipad-split
 docker compose exec -T lab python -m industrial_qa ipad-quarantine --devices S01 R01 --source-run "$SOURCE"
 ```
 
-See [v0.3.1.1 specification](docs/logs/v0.3.1.1.md). Target-machine execution pending; no semantic independence or model comparison approval.
+See [v0.3.1.1 specification](docs/logs/v0.3.1.1.md). Target-machine results: 80 tests PASS, derived exact gate PASS (50 to 0 hashes), 2 videos / 252 frames quarantined, fit-only revalidation complete. Near review pending; no semantic independence or model comparison approval.
