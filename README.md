@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.3.0
+# Industrial World Model QA — v0.3.1
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -159,6 +159,17 @@ docker compose exec -T lab python -m industrial_qa ipad-loader --devices S01 R01
 ```
 
 Outputs: experiment.json, environment.json, policies.csv, loader.json, report.md, gate.json under artifacts/<UTC>_ipad-loader/. Target-machine CPU validation reported PASS: 62 tests, 84,350 windows, 10/10 sampling count and replay matches, no test images decoded. See [algorithm and observed results](docs/logs/v0.3.0.md). No new dependencies or data downloads.
+
+## v0.3.1 — Grouped split and data leakage QA
+
+Deterministic device-stratified video split with exact-content connected components, immutable split digest, cross-partition SHA-256 audit, sampled dHash review, and fit-only temporal sampling revalidation. Official test is locked for model selection; default test audit hashes file bytes without decoding pixels. Exact cross-partition overlap blocks split publication. Perceptual matches are review flags rather than proof of leakage.
+
+```bash
+docker compose exec -T lab python -m pytest -q
+docker compose exec -T lab python -m industrial_qa ipad-split --devices S01 R01
+```
+
+Optional --audit-test-perceptual performs an independent sampled test-image audit only; no test labels/scores enter training or selection. Outputs under artifacts/<UTC>_ipad-split/. See [v0.3.1 specification](docs/logs/v0.3.1.md). Target-machine execution pending; no final policy selected or model comparison approved.
 
 ## Sources / licenses
 
