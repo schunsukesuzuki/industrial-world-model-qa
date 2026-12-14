@@ -224,4 +224,4 @@ Read-only sealed fit feature analysis: absolute covariance ratios, pooled/within
 
 ## v0.5.0.2 — SIGReg weight ablation
 
-Four matched fixed-seed arms, baseline replay gate, checkpoint verification and concentration diagnostics. See [algorithm and commands](docs/logs/v0.5.0.2.md). Execution pending; no scientific selection.
+Four matched fixed-seed arms, baseline replay gate, checkpoint verification and concentration diagnostics. See [algorithm and commands](docs/logs/v0.5.0.2.md). 148 tests and four-arm execution PASS; artifact verification pending; no scientific selection.
