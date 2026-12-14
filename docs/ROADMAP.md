@@ -38,7 +38,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.7.0 | Sim-to-real transfer | Implemented exploratory frozen-latent predictor transfer: matched total updates, real-exposure control, all nine conditions; 259 tests, execution and standalone verification PASS; scientific review pending |
 | v0.7.1 | Robustness and ablations | 274 tests, 20-config nine-condition execution, parent/full-budget replay and standalone verification PASS; H5 not supported overall; scientific gate pending |
 | v0.8.0 | Independent QA and locked test evaluation | 291 tests, independent fit-only audit and standalone verification PASS; artificial frame/event fixture PASS; official test remains locked |
-| v0.8.1 | Resource and portability evaluation | Implemented latent predictor CPU64/CPU32, optional native MPS32, QA timing and parity; target execution pending |
+| v0.8.1 | Resource and portability evaluation | 302 tests, Docker CPU resource/QA timing, sealed replay, float32 parity and standalone verification PASS; native MPS unverified |
 | v0.9.0 | Integrated research demo | Offline sequence timeline, score, threshold, evidence and abstention visualization |
 | v1.0.0 | Research release | Reproducibility bundle, documented negative results, limitations and non-commercial scope |
 

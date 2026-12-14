@@ -41,4 +41,4 @@ For algorithm-bearing versions, include a mathematical or procedural specificati
 
 [v0.8.0 — Independent QA](v0.8.0.md): 291 tests, independent audit and standalone verification PASS; locked test blocked.
 
-[v0.8.1 — Resource and portability](v0.8.1.md): implemented; target execution pending.
+[v0.8.1 — Resource and portability](v0.8.1.md): 302 tests, Docker CPU resource run and standalone verification PASS; native MPS unverified.
