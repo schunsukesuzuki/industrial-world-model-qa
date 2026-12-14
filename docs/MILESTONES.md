@@ -66,3 +66,5 @@ Require documented end-to-end replay on authorized data, stable CLI and configs,
 At each milestone append a dated log entry with version, run IDs, evidence links, pass/fail/inconclusive status for each relevant gate or hypothesis, limitations, and next decision (continue, revise, retain simpler baseline, or stop). Numerical performance targets and timelines are not fixed until a valid baseline and resource measurements are available. See [development rules](DEVELOPMENT_RULES.md).
 
 - v0.6.0: causal latent dynamics baseline implemented, 188 tests, causal prediction and artifact verification PASS; scientific QA pending. Fit-only exploratory prediction; no held-out approval.
+
+- v0.6.1: lightweight nonlinear predictor and context controls implemented; actual execution pending. Fit-only; no held-out approval.
