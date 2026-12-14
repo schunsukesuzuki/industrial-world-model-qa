@@ -12,7 +12,7 @@ These records capture target-machine validation, quantitative evidence, limitati
 | [v0.2.1.2](v0.2.1.2.md) | Numeric sequence ID normalization | Strict real-data gate PASS; 43 pre-patch tests PASS; updated pytest pending | 2026-12-14 |
 | [v0.2.2](v0.2.2.md) | Train-only temporal dynamics | Real-data gate PASS; 114 train sequences; H1 exploratory | 2026-12-14 |
 | [v0.2.3](v0.2.3.md) | Temporal sampling design | Real-data gate PASS; 32 policy rows; no policy selected | 2026-12-14 |
-| [v0.3.0](v0.3.0.md) | Sequence-aware Video Dataset / DataLoader | Implementation; target-machine gate pending | 2026-12-14 |
+| [v0.3.0](v0.3.0.md) | Sequence-aware Video Dataset / DataLoader | 62 tests and real-data gate PASS; 84,350 windows verified | 2026-12-14 |
 
 For future versions, use one Markdown file per version with: objective, environment/provenance, implementation, reproduction commands, run IDs, results, gate status, limitations, and decision/next step. Distinguish execution integrity from scientific hypothesis validation. Record only observed results; mark unverified items explicitly. Keep large artifacts, external data, credentials and machine-specific private paths out of the logs.
 
