@@ -29,6 +29,7 @@ These records capture target-machine validation, quantitative evidence, limitati
 | [v0.6.0](v0.6.0.md) | Causal latent dynamics baselines | 188 tests, causal prediction and artifact verification PASS; scientific QA pending | 2026-12-14 |
 | [v0.6.1](v0.6.1.md) | Lightweight nonlinear latent predictor | 199 tests, nine-condition execution, parent replay and standalone verification PASS; scientific QA pending | 2026-12-14 |
 | [v0.6.2](v0.6.2.md) | Nested predictive residual diagnostics | 211 tests, nested residual execution, parent replay and standalone verification PASS; scientific QA pending | 2026-12-14 |
+| [v0.6.2.1](v0.6.2.1.md) | Data quality review support | Implementation; target-machine execution and human review pending | 2026-12-14 |
 
 For future versions, use one Markdown file per version with: objective, environment/provenance, implementation, reproduction commands, run IDs, results, gate status, limitations, and decision/next step. Distinguish execution integrity from scientific hypothesis validation. Record only observed results; mark unverified items explicitly. Keep large artifacts, external data, credentials and machine-specific private paths out of the logs.
 

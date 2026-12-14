@@ -33,6 +33,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.6.0 | Latent dynamics baseline | Implemented causal-prefix audit, persistence, constant velocity and direct dual ridge, fit-only video-excluded evaluation; 188 tests, causal prediction and artifact verification PASS; scientific QA pending |
 | v0.6.1 | Lightweight latent predictor | Fold-local PCA, mean displacement, matched linear/RBF ridge and shifted-target control; sealed v0.6.0 score replay; 199 tests, nine-condition execution, parent replay and standalone verification PASS; scientific QA pending |
 | v0.6.2 | Predictive residual diagnostics | Nested fit-only reference residuals, robust MAD, rank and horizon aggregation implemented; 211 tests, nested residual execution, parent replay and standalone verification PASS; scientific QA pending; validation calibration deferred until review |
+| v0.6.2.1 | Data quality review support | Implemented: read-only review packet, local temporal diagnostics, clip timelines and sealed evidence; target execution and human review pending |
 | v0.7.0 | Sim-to-real transfer | Synthetic-only, real-only and synthetic-pretrain/real-adapt matched-budget comparison |
 | v0.7.1 | Robustness and ablations | Sampling, regularization, horizon, adaptation and perturbation checks |
 | v0.8.0 | Independent QA and locked test evaluation | Replayable scorer/evaluator, uncertainty, frame and event metrics, failure cases |
@@ -40,7 +41,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.9.0 | Integrated research demo | Offline sequence timeline, score, threshold, evidence and abstention visualization |
 | v1.0.0 | Research release | Reproducibility bundle, documented negative results, limitations and non-commercial scope |
 
-Versions after v0.6.2 are proposed planning allocations, not implementation commitments. Prefer the simplest adequate baseline; do not introduce large models, orchestration infrastructure or a service layer merely to satisfy a version number. Changes to version allocations require a recorded decision.
+Versions after v0.6.2.1 are proposed planning allocations, not implementation commitments. Prefer the simplest adequate baseline; do not introduce large models, orchestration infrastructure or a service layer merely to satisfy a version number. Changes to version allocations require a recorded decision.
 
 ## v0.2.3 immediate work
 
