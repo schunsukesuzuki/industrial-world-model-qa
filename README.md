@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.7.0
+# Industrial World Model QA — v0.7.1
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -261,3 +261,7 @@ Read-only multi-anchor 16/32-frame comparison with bounded lag search, signed-ch
 ## v0.7.0 — Sim-to-real latent predictor transfer
 
 Four predictor schedules on all nine sealed frozen representations, matched full-batch updates and a real-exposure control. Real fit-video exclusion only; no encoder adaptation, test or validation evaluation. See [protocol and reproduction](docs/logs/v0.7.0.md). Target execution pending.
+
+## v0.7.1 — Robustness and ablations
+
+[Protocol and reproduction](docs/logs/v0.7.1.md): paired real-video subsets, adaptation, amplitude, regularization, query perturbation and context controls; parent replay. Target execution pending. Fit-only, no scientific approval.

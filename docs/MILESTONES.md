@@ -84,3 +84,6 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 - v0.6.2.2 final engineering gate PASS: 244 tests, 458 pairs, 17,644 frames, 103.1823 s; standalone verification PASS (`20261214T134720068235Z_ipad-temporal-review-verify`). Scientific review/calibration remain pending; exploratory v0.7.0 may proceed without scientific exit approval.
 
 - v0.7.0: fixed-budget frozen-latent predictor transfer plus real-exposure control implemented; no encoder adaptation or scientific exit approval. See version log.
+
+- v0.7.0: 259 tests, execution and standalone verification PASS; H5 pending.
+- v0.7.1: sample efficiency and one-factor robustness implemented; target execution and scientific review pending.

@@ -35,14 +35,14 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.6.2 | Predictive residual diagnostics | Nested fit-only reference residuals, robust MAD, rank and horizon aggregation implemented; 211 tests, nested residual execution, parent replay and standalone verification PASS; scientific QA pending; validation calibration deferred until review |
 | v0.6.2.1 | Data quality review support | Implemented: read-only review packet, local temporal diagnostics, clip timelines and sealed evidence; 230 tests and actual review packet generation PASS (458 pairs, 32 clips); standalone verification PASS; human review pending |
 | v0.6.2.2 | Extended temporal similarity diagnostics | Implemented: multi-anchor 16/32-frame windows, bounded lag and motion-weighted review; 244 tests, 458-pair execution and standalone verification PASS; scientific review pending |
-| v0.7.0 | Sim-to-real transfer | Implemented exploratory frozen-latent predictor transfer: matched total updates, real-exposure control, all nine conditions; target execution pending; encoder transfer and scientific review pending |
-| v0.7.1 | Robustness and ablations | Sampling, regularization, horizon, adaptation and perturbation checks |
+| v0.7.0 | Sim-to-real transfer | Implemented exploratory frozen-latent predictor transfer: matched total updates, real-exposure control, all nine conditions; 259 tests, execution and standalone verification PASS; scientific review pending |
+| v0.7.1 | Robustness and ablations | Implemented 20 paired sample-efficiency and one-factor sensitivity configurations; target execution pending |
 | v0.8.0 | Independent QA and locked test evaluation | Replayable scorer/evaluator, uncertainty, frame and event metrics, failure cases |
 | v0.8.1 | Resource and portability evaluation | CPU/native MPS where supported, latency/memory/throughput with explicit scope |
 | v0.9.0 | Integrated research demo | Offline sequence timeline, score, threshold, evidence and abstention visualization |
 | v1.0.0 | Research release | Reproducibility bundle, documented negative results, limitations and non-commercial scope |
 
-Versions after v0.7.0 are proposed planning allocations, not implementation commitments. Prefer the simplest adequate baseline; do not introduce large models, orchestration infrastructure or a service layer merely to satisfy a version number. Changes to version allocations require a recorded decision.
+Versions after v0.7.1 are proposed planning allocations, not implementation commitments. Prefer the simplest adequate baseline; do not introduce large models, orchestration infrastructure or a service layer merely to satisfy a version number. Changes to version allocations require a recorded decision.
 
 ## v0.2.3 immediate work
 
