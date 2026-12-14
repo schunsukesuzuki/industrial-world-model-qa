@@ -138,7 +138,10 @@ def main():
     baselines.add_parsers(sub)
     from . import pretrained
     pretrained.add_parsers(sub)
+    from . import training
+    training.add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-train','ipad-train-verify'): training.execute(a); return
     if a.cmd in ('fetch-dinov2','ipad-dinov2','ipad-dinov2-verify'): pretrained.execute(a); return
     if a.cmd in ('ipad-baselines','ipad-baselines-verify'): baselines.execute(a); return
     if a.cmd in ('ipad-latent-covariance','ipad-latent-covariance-verify'): latent_covariance.execute(a); return
