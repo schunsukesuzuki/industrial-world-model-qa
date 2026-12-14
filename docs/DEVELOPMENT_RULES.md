@@ -40,7 +40,7 @@ Each new experimental run should emit a unique UTC run directory. The following 
 | gate.json | Explicit execution status, version, elapsed time, results or exception |
 | checkpoint + digest | Model state, relevant optimizer/config; restoration scope disclosed |
 
-Use atomic publication for key JSON records where practical. Do not overwrite old run artifacts; cross-reference previous run IDs. Store scientifically meaningful summaries in versioned logs and link the exact config/commit. Experiment registry enhancements are planned in v0.3.2; not all fields exist yet.
+Use atomic publication for key JSON records where practical. Do not overwrite old run artifacts; cross-reference previous run IDs. Store scientifically meaningful summaries in versioned logs and link the exact config/commit. v0.3.2 introduces pinned local derived-cohort registration and replay verification. Model-specific records and comparison protocols are future extensions; keep unobserved fields null. A record digest must be independently retained; the local files are tamper-evident against that pin, not WORM storage.
 
 ## Documentation standard
 

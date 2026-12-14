@@ -46,7 +46,7 @@ The split manifest governs access to data for fit, validation and test. The eval
 | Scoring | Residual, calibration and abstention | Frame-indexed scores and thresholds | Planned |
 | Independent QA | Frozen evaluation, metrics, uncertainty and negative controls | Score/label join and evidence report | Planned |
 | Research UI | Inspect timelines and representative failures | Offline HTML or lightweight local UI | Proposed, technology undecided |
-| Experiment record | Configs, hashes, seeds, environment and decisions | Run manifest + immutable artifacts | Partial |
+| Experiment record | Configs, hashes, seeds, environment and decisions | Pinned local record + source inventories + verification | v0.3.2 implemented; model-specific extension pending |
 
 ## Mathematical interfaces
 

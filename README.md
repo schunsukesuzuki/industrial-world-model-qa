@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.3.1.1
+# Industrial World Model QA — v0.3.2
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -193,3 +193,7 @@ docker compose exec -T lab python -m industrial_qa ipad-quarantine --devices S01
 ```
 
 See [v0.3.1.1 specification](docs/logs/v0.3.1.1.md). Target-machine results: 80 tests PASS, derived exact gate PASS (50 to 0 hashes), 2 videos / 252 frames quarantined, fit-only revalidation complete. Near review pending; no semantic independence or model comparison approval.
+
+## v0.3.2 — Experiment tracking
+
+Local content-addressed registration and verification of the derived cohort; independently pinned split and record digests, source inventories, recorder code and environment. Near-duplicate review remains pending; no model comparison approved. See [v0.3.2 specification and commands](docs/logs/v0.3.2.md). Target-machine execution pending.

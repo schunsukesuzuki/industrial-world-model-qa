@@ -19,7 +19,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.3.0 | Sequence-aware Video Dataset / DataLoader | 62 tests and real-data gate PASS; 84,350 windows verified; all 10 sampling counts and batch replays match |
 | v0.3.1 | Split isolation and leakage QA | 73 tests PASS; exact overlap gate FAIL (50 hashes); split lock and fit-only revalidation blocked |
 | v0.3.1.1 | Graph-based data quarantine | 80 tests PASS; derived exact gate PASS; 2 videos / 252 frames quarantined; near review pending |
-| v0.3.2 | Experiment tracking | Stable run IDs, immutable configs, split/model hashes and comparable result records |
+| v0.3.2 | Experiment tracking | Implemented: pinned derived split, local sealed records and independent replay; model-specific extension and execution pending |
 | v0.4.0 | Random ViT-Tiny representation | Fixed-seed untrained encoder, reproducible full-token embeddings |
 | v0.4.1 | Anomaly baselines | Motion/pixel and frozen random-feature scores with common evaluation interface |
 | v0.5.0 | Industrial self-supervised representation | Train LeVJEPA-Tiny on normal training clips only; numerical and anti-collapse diagnostics |
