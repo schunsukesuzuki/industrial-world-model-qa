@@ -208,4 +208,4 @@ Read-only decomposition of sealed v0.4.0 readouts and frame-mean patch features 
 
 ## v0.4.1 — Non-predictive baseline scores
 
-Fit-only pixel, motion and saved random readout RMSE scores with pooled and device-conditioned equal-video-weight leave-one-video-out references. Replays the exact v0.4.0 clip pixel digest, with no new encoder inference. No labels, threshold or comparative evaluation. See [algorithm and commands](docs/logs/v0.4.1.md). Target-machine execution pending.
+Fit-only pixel, motion and saved random readout RMSE scores with pooled and device-conditioned equal-video-weight leave-one-video-out references. Replays the exact v0.4.0 clip pixel digest, with no new encoder inference. No labels, threshold or comparative evaluation. See [algorithm and commands](docs/logs/v0.4.1.md). Actual fit-only baseline run PASS (192/192 scores, exact pixel replay, 12.46 s); pytest and independent artifact verification not yet reported.
