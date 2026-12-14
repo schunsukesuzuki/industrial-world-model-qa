@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.3.1
+# Industrial World Model QA — v0.3.1.1
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -181,3 +181,15 @@ Optional --audit-test-perceptual performs an independent sampled test-image audi
 Use this sample for non-commercial research. Upstream has its own license terms (including non-commercial terms for adapted code as described by upstream); inspect the actual locked checkout's licenses and dataset conditions separately before reuse or redistribution. This archive includes only the wrapper and generated synthetic sample code, not upstream code or dataset files. Non-commercial intent alone does not grant rights to redistribute data.
 
 Stop the service: `docker compose down`.
+
+## v0.3.1.1 — Graph-based data quarantine
+
+Replay the failed strict split, logically quarantine complete train components touching official-test file hashes, and re-audit the derived cohort. Original data and strict FAIL are preserved. This is test-hash-informed sanitation, not an untouched benchmark.
+
+```bash
+docker compose exec -T lab python -m pytest -q
+SOURCE=artifacts/20261214T061338710202Z_ipad-split
+docker compose exec -T lab python -m industrial_qa ipad-quarantine --devices S01 R01 --source-run "$SOURCE"
+```
+
+See [v0.3.1.1 specification](docs/logs/v0.3.1.1.md). Target-machine execution pending; no semantic independence or model comparison approval.
