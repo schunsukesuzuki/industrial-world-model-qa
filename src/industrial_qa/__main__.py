@@ -152,7 +152,10 @@ def main():
     assessment.add_parsers(sub)
     from . import latent_prediction
     latent_prediction.add_parsers(sub)
+    from . import lightweight_predictor
+    lightweight_predictor.add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-lightweight-predictor','ipad-lightweight-predictor-verify'): lightweight_predictor.execute(a); return
     if a.cmd in ('ipad-latent-prediction','ipad-latent-prediction-verify'): latent_prediction.execute(a); return
     if a.cmd in ('ipad-representation-assessment','ipad-representation-assessment-verify'): assessment.execute(a); return
     if a.cmd in ('ipad-view-ablation','ipad-view-ablation-verify'): view_ablation.execute(a); return
