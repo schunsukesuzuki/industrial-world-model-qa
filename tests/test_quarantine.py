@@ -51,7 +51,12 @@ def test_derived_pass_and_strict_failure_unchanged(tmp_path):
     assert result["status"]=="PASS"
     assert result["original_exact_cross_partition_hashes"]==1
     assert result["exact_cross_partition_hashes"]==0
-    assert result["direct_train_sequences"]==1
+    # Both train videos contain the very same hash as the test video.
+    assert result["direct_train_sequences"]==2
+    evidence=json.loads((out/"quarantine.json").read_text())
+    assert evidence["direct_sequences"]==[["R01","train","01"],["R01","train","02"]]
+    assert all(row["direct"] for row in evidence["quarantined_sequences"])
+    assert evidence["quarantined_components"]==1
     assert result["quarantined_sequences"]==2
     assert result["quarantined_frames"]==40
     assert result["summary"]["R01"]["quarantine"]=={"sequences":2,"frames":40}
