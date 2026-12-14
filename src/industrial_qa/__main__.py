@@ -150,7 +150,10 @@ def main():
     view_ablation.add_parsers(sub)
     from . import assessment
     assessment.add_parsers(sub)
+    from . import latent_prediction
+    latent_prediction.add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-latent-prediction','ipad-latent-prediction-verify'): latent_prediction.execute(a); return
     if a.cmd in ('ipad-representation-assessment','ipad-representation-assessment-verify'): assessment.execute(a); return
     if a.cmd in ('ipad-view-ablation','ipad-view-ablation-verify'): view_ablation.execute(a); return
     if a.cmd in ('ipad-sigreg-ecf','ipad-sigreg-ecf-verify'): sigreg_ecf.execute(a); return
