@@ -18,7 +18,7 @@ def test_reject_config():
     with pytest.raises(ValueError): v.arm_config(a.BASE_CONFIG,"unknown")
 
 def test_token_counts():
-    assert [v.token_counts(v.arm_config(a.BASE_CONFIG,t),8)["total_patch_tokens_per_clip"] for t in v.ARMS]==[72,72,136,152]
+    assert [v.token_counts(v.arm_config(a.BASE_CONFIG,t),8)["total_patch_tokens_per_clip"] for t in v.ARMS]==[72,112,168,72]
 
 def test_invalid_token_budget():
     with pytest.raises(ValueError): v.token_counts(dict(a.BASE_CONFIG,keep_local=10),8)

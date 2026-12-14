@@ -12,9 +12,9 @@ from .video import VideoClips
 
 VERSION="0.5.0.4"
 SCHEMA="industrial-qa-view-ablation-v1"
-ARMS=("baseline","local_crop","local_tokens","global_tokens")
-CHANGES={"baseline":{},"local_crop":{"local_scale":[.20,.4]},
-         "local_tokens":{"keep_local":3},"global_tokens":{"keep_global":15}}
+ARMS=("baseline","global_tokens","local_tokens","local_crop")
+CHANGES={"baseline":{},"local_crop":{"local_scale":[.20,.6]},
+         "local_tokens":{"keep_local":4},"global_tokens":{"keep_global":10}}
 
 
 def arm_config(parent,tag):
