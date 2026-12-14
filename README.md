@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.4.2
+# Industrial World Model QA — v0.5.0
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -213,3 +213,7 @@ Fit-only pixel, motion and saved random readout RMSE scores with pooled and devi
 ## v0.4.2 — Frozen pretrained DINOv2 control
 
 Pinned DINOv2 ViT-S/14, fit-only exact pixel replay, frame CLS and temporal mean, covariance decomposition and sequence-excluded scoring. 121 tests, actual inference and artifact verification PASS; 64/64 scores, numerical diagnostics recorded. See [algorithm and execution log](docs/logs/v0.4.2.md).
+
+## v0.5.0 — Bounded LeVJEPA fit training
+
+Matched 32-clip cohort, random-control initialization, official upstream view/invariance/SIGReg recipe, balanced 16-step CPU smoke, checkpoint readback and fit covariance diagnostics. Explicit presumed-normal assumption; no held-out evaluation. See [algorithm and commands](docs/logs/v0.5.0.md). Target-machine execution pending.
