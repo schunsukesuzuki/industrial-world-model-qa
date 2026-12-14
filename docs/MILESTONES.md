@@ -6,7 +6,7 @@ Baseline: 2026-12-12 JST, v0.2.2. Milestones are evidence-based, not calendar pr
 |---|---|---|---|
 | M0 — Environment and upstream integration | v0.1.0–v0.1.1 | CPU scope passed (reported) | Unit tests, finite training and exact checkpoint readback; native MPS separate |
 | M1 — Authorized data and temporal foundation | v0.2.0–v0.2.3 | In progress | Dataset provenance, strict label validation, training-only dynamics, defensible sampling comparison |
-| M2 — Reproducible video data pipeline | v0.3.0–v0.3.2 | v0.3.0 implemented; execution pending | Sequence-safe dataset, locked splits, leakage audit and immutable run metadata |
+| M2 — Reproducible video data pipeline | v0.3.0–v0.3.2 | v0.3.0 execution PASS; split/leakage and tracking pending | Sequence-safe dataset, locked splits, leakage audit and immutable run metadata |
 | M3 — Baseline and representation quality | v0.4.0–v0.5.1 | Planned | Reproducible controls and held-out representation diagnostics |
 | M4 — Predictive visual dynamics | v0.6.0–v0.6.2 | Planned | Persistence/ridge/learned prediction comparison and calibrated score interface |
 | M5 — Transfer and robustness | v0.7.0–v0.7.1 | Planned | Controlled sim-to-real comparisons, ablations and failure analysis |
@@ -28,6 +28,8 @@ Exit checks:
 - Keep FPS unknown if not verified. Do not require periodicity to exist merely to pass execution; if periodic evidence is weak, use a conservative documented sampling baseline and test alternatives.
 
 ## M2 — Dataset and experiment contract
+
+Observed v0.3.0 (2026-12-14): 62 pytest tests PASS, real-data loader gate PASS, 84,350 metadata windows verified, all 10 policies matched v0.2.3 and deterministic sampled pixel replay. No test images decoded. Grouped split, independent leakage QA and experiment tracking remain pending; M2 is not complete.
 
 Require sequence boundary, deterministic sampling and invalid-index tests; group-level train/validation split and official test isolation; exact duplicate checks and near-duplicate risk review; recorded earlier exploratory exposure; split/config/run digests and reproducible artifact retrieval. No model comparison with unresolved leakage.
 
