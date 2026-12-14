@@ -20,7 +20,7 @@ These records capture target-machine validation, quantitative evidence, limitati
 | [v0.4.0.1](v0.4.0.1.md) | Read-only latent covariance decomposition | 106 tests, actual covariance decomposition and artifact verification PASS | 2026-12-14 |
 | [v0.4.1](v0.4.1.md) | Pixel, motion and frozen random-feature baselines | Actual baseline run PASS; 114 tests PASS, artifact verification PASS twice | 2026-12-14 |
 | [v0.4.2](v0.4.2.md) | Frozen DINOv2 visual control | 121 tests, inference and artifact verification PASS | 2026-12-14 |
-| [v0.5.0](v0.5.0.md) | Bounded LeVJEPA fit-only training | Implementation; target-machine execution pending | 2026-12-14 |
+| [v0.5.0](v0.5.0.md) | Bounded LeVJEPA fit-only training | 129 tests and fit training PASS; artifact verification pending | 2026-12-14 |
 
 For future versions, use one Markdown file per version with: objective, environment/provenance, implementation, reproduction commands, run IDs, results, gate status, limitations, and decision/next step. Distinguish execution integrity from scientific hypothesis validation. Record only observed results; mark unverified items explicitly. Keep large artifacts, external data, credentials and machine-specific private paths out of the logs.
 
