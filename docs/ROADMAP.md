@@ -12,9 +12,10 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.1.1 | Locked LeVJEPA workshop | Synthetic and Walking Tours CPU PASS reported; scientific quality untested |
 | v0.2.0 | IPAD acquisition | Subset available and manifest verification reported; standalone acquisition gate not supplied |
 | v0.2.1 | Structural profiling | 150 sequences / 24,402 frames reported; original strict label gate FAIL |
-| v0.2.1.1 | Per-sequence label parser | Implemented; updated strict gate and unit-test results pending |
-| v0.2.2 | Train-only temporal dynamics | Implemented; real-data ACF/FFT results pending |
-| v0.2.3 | Temporal sampling design | Implemented: 16 clip/stride settings, feasible coverage, aliasing proxies, cost and Pareto set; execution pending |
+| v0.2.1.1 | Per-sequence label parser | Superseded by v0.2.1.2; strict gate PASS; post-patch pytest pending |
+| v0.2.1.2 | Numeric sequence ID normalization | Strict real-data gate PASS; semantic alignment and post-patch pytest pending |
+| v0.2.2 | Train-only temporal dynamics | Real-data PASS; R01 0/34, S01 49/80 candidates; H1 exploratory |
+| v0.2.3 | Temporal sampling design | Real-data PASS; 32 policy rows, 1,824 sequence-policy rows; no policy selected |
 | v0.3.0 | Sequence-aware Video Dataset / DataLoader | Manifest-backed deterministic clips, no crossing video boundaries |
 | v0.3.1 | Split isolation and leakage QA | Video-grouped validation split, duplicate-content audit, frozen split manifest |
 | v0.3.2 | Experiment tracking | Stable run IDs, immutable configs, split/model hashes and comparable result records |
