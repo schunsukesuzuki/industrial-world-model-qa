@@ -1,6 +1,6 @@
 # Industrial World Model QA — v0.9.0
 
-A non-commercial research harness for lightweight video representation learning and independent QA. Current version v0.9.0 integrates sealed fit-only prediction, independent QA, review contact sheets and resource evidence into an interactive offline research dashboard (target execution pending). v0.8.0 target execution and standalone verification PASS; v0.8.1 Docker CPU execution and standalone verification PASS; native MPS unverified. Official test remains locked and scientific validation is pending. No external data or anomaly benchmark is bundled.
+A non-commercial research harness for lightweight video representation learning and independent QA. Current version v0.9.0 integrates sealed fit-only prediction, independent QA, review contact sheets and resource evidence into an interactive offline research dashboard (319 tests, generation and standalone verification PASS; initial browser rendering observed). v0.8.0 target execution and standalone verification PASS; v0.8.1 Docker CPU execution and standalone verification PASS; native MPS unverified. Official test remains locked and scientific validation is pending. No external data or anomaly benchmark is bundled.
 
 ## Research plan and architecture
 
@@ -276,4 +276,4 @@ Four predictor schedules on all nine sealed frozen representations, matched full
 
 ## v0.9.0 — Integrated Research Demo
 
-[Protocol and reproduction](docs/logs/v0.9.0.md). Generate a local self-contained interactive index.html and dashboard.json from verified v0.8.1 CPU artifacts. 9 representations × 20 configurations × 16 real fit clips × 4 horizons; all decisions ABSTAIN, threshold unset. No web server, network or live inference. Target execution and browser visual check pending.
+[Protocol and reproduction](docs/logs/v0.9.0.md). Generate a local self-contained interactive index.html and dashboard.json from verified v0.8.1 CPU artifacts. 9 representations × 20 configurations × 16 real fit clips × 4 horizons; all decisions ABSTAIN, threshold unset. No web server, network or live inference. 319 tests, demo generation and standalone verification PASS; initial browser rendering evidenced by maintainer PDF. Interactive selector/button checks not yet reported.
