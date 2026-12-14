@@ -78,3 +78,5 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 - v0.6.2.1 standalone verification PASS (run `20261214T132552294059Z_ipad-data-review-verify`); engineering scope complete, scientific review pending.
 
 - v0.6.2.2: extended temporal review implementation; target execution, independent verification and human adjudication pending. No M4 scientific exit approval.
+
+- v0.6.2.2 observed: 244 tests and 458-pair temporal review execution PASS; 4,580 displayed anchor rows analyzed. Standalone verification and scientific review pending.

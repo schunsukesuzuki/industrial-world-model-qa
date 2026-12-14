@@ -256,4 +256,4 @@ Generate a local read-only review packet for all retained near-duplicate candida
 
 ## v0.6.2.2 — Extended temporal similarity diagnostics
 
-Read-only multi-anchor 16/32-frame comparison with bounded lag search, signed-change and motion-weighted appearance metrics on the sealed prior candidates. See [algorithm and reproduction](docs/logs/v0.6.2.2.md). Target-machine execution and scientific review pending; no duplicate or model decision.
+Read-only multi-anchor 16/32-frame comparison with bounded lag search, signed-change and motion-weighted appearance metrics on the sealed prior candidates. See [algorithm and reproduction](docs/logs/v0.6.2.2.md). Target-machine 244 tests and 458-pair execution PASS reported; standalone verification and scientific review pending; no duplicate or model decision.
