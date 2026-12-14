@@ -216,4 +216,4 @@ Pinned DINOv2 ViT-S/14, fit-only exact pixel replay, frame CLS and temporal mean
 
 ## v0.5.0 — Bounded LeVJEPA fit training
 
-Matched 32-clip cohort, random-control initialization, official upstream view/invariance/SIGReg recipe, balanced 16-step CPU smoke, checkpoint readback and fit covariance diagnostics. Explicit presumed-normal assumption; no held-out evaluation. See [algorithm and commands](docs/logs/v0.5.0.md). 129 tests and fit training PASS; artifact verification pending.
+Matched 32-clip cohort, random-control initialization, official upstream view/invariance/SIGReg recipe, balanced 16-step CPU smoke, checkpoint readback and fit covariance diagnostics. Explicit presumed-normal assumption; no held-out evaluation. See [algorithm and commands](docs/logs/v0.5.0.md). 129 tests, fit training and artifact verification PASS; domain concentration warning; scientific QA pending.

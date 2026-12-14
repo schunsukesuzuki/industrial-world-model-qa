@@ -24,7 +24,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.4.0.1 | Latent covariance diagnostics | Added decision: separate pooled, within- and between-device variation using saved v0.4.0 features; 106 tests, covariance decomposition and artifact verification PASS; comparative QA pending |
 | v0.4.1 | Anomaly baselines | Implemented: common fit-only sequence-excluded pooled/device score interface, exact pixel replay and actual 192-score run PASS; 114 tests PASS, artifact verification PASS twice; comparative QA blocked |
 | v0.4.2 | Pretrained visual control | Added frozen DINOv2 frame CLS mean; 121 tests, inference and artifact verification PASS; comparative QA blocked |
-| v0.5.0 | Industrial self-supervised representation | Implemented bounded fit-only presumed-normal smoke, matched random initialization, checkpoint and covariance QA; 129 tests and fit training PASS; artifact verification pending |
+| v0.5.0 | Industrial self-supervised representation | Implemented bounded fit-only presumed-normal smoke, matched random initialization, checkpoint and covariance QA; 129 tests, fit training and artifact verification PASS; domain concentration warning; scientific QA pending |
 | v0.5.1 | Representation assessment | Held-out invariance, covariance/effective rank, temporal sensitivity and compute |
 | v0.6.0 | Latent dynamics baseline | Persistence and linear/ridge prediction of future embeddings |
 | v0.6.1 | Lightweight latent predictor | Small learned temporal predictor, compared with identical horizon and frozen encoder |
