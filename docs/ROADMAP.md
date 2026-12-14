@@ -16,7 +16,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.2.1.2 | Numeric sequence ID normalization | Strict real-data gate PASS; semantic alignment and post-patch pytest pending |
 | v0.2.2 | Train-only temporal dynamics | Real-data PASS; R01 0/34, S01 49/80 candidates; H1 exploratory |
 | v0.2.3 | Temporal sampling design | Real-data PASS; 32 policy rows, 1,824 sequence-policy rows; no policy selected |
-| v0.3.0 | Sequence-aware Video Dataset / DataLoader | Implemented: manifest-backed deterministic clips; target-machine tests and real-data gate pending |
+| v0.3.0 | Sequence-aware Video Dataset / DataLoader | 62 tests and real-data gate PASS; 84,350 windows verified; all 10 sampling counts and batch replays match |
 | v0.3.1 | Split isolation and leakage QA | Video-grouped validation split, duplicate-content audit, frozen split manifest |
 | v0.3.2 | Experiment tracking | Stable run IDs, immutable configs, split/model hashes and comparable result records |
 | v0.4.0 | Random ViT-Tiny representation | Fixed-seed untrained encoder, reproducible full-token embeddings |
