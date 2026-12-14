@@ -154,7 +154,8 @@ Manifest-backed train-only lazy RGB uint8 clips (THWC, batch BTHWC), configurabl
 
 ```bash
 docker compose exec -T lab python -m pytest -q
-docker compose exec -T lab python -m industrial_qa ipad-loader --devices S01 R01
+SAMPLING=$(ls -dt artifacts/*_ipad-sampling | head -1)
+docker compose exec -T lab python -m industrial_qa ipad-loader --devices S01 R01 --sampling-run "$SAMPLING"
 ```
 
 Outputs: experiment.json, environment.json, policies.csv, loader.json, report.md, gate.json under artifacts/<UTC>_ipad-loader/. Target-machine validation pending. See [algorithm and expected counts](docs/logs/v0.3.0.md). No new dependencies or data downloads.
