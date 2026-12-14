@@ -126,7 +126,10 @@ def main():
     video.add_parser(sub)
     from . import split
     split.add_parser(sub)
+    from . import quarantine
+    quarantine.add_parser(sub)
     a=p.parse_args()
+    if a.cmd=='ipad-quarantine': quarantine.execute(a); return
     if a.cmd=='ipad-split': split.execute(a); return
     if a.cmd=='ipad-loader': video.execute(a); return
     if a.cmd=='ipad-sampling': sampling.execute(a); return
