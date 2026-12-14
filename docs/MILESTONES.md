@@ -99,3 +99,5 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 - v0.8.1 resource and portability implementation; target execution pending, optional native MPS separately verified; scientific test remains locked.
 
 - v0.8.1 Docker CPU engineering exit: 302 tests, 11.492 s resource run, sealed transfer replay, CPU float32 parity, QA summary replay and standalone verification PASS; native MPS unverified, scientific gate locked. Next CPU-scope engineering phase v0.9.0.
+
+- v0.9.0 integrated offline research dashboard implementation; target execution, artifact verification and browser visual check pending; scientific test remains locked.
