@@ -28,7 +28,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.5.0.1 | Representation concentration diagnostics | Matched trace ratios, CKA, normalized reversal and optional projector reconstruction; 138 tests, concentration diagnostics and artifact verification PASS; scientific QA pending |
 | v0.5.0.2 | SIGReg weight ablation | Four matched arms and strict baseline replay; 148 tests, four-arm execution and artifact verification PASS |
 | v0.5.0.3 | Frozen masked-view ECF diagnostics | Matched B=4,8,16,32 and finite-cohort reference; 158 tests, ECF and artifact verification PASS |
-| v0.5.0.4 | View / token sampling ablation | Four matched arms and strict baseline replay; execution pending |
+| v0.5.0.4 | View / token sampling ablation | Four matched arms and strict baseline replay; 168 tests, four-arm execution and artifact verification PASS; scientific QA pending |
 | v0.5.1 | Representation assessment | Held-out invariance, covariance/effective rank, temporal sensitivity and compute |
 | v0.6.0 | Latent dynamics baseline | Persistence and linear/ridge prediction of future embeddings |
 | v0.6.1 | Lightweight latent predictor | Small learned temporal predictor, compared with identical horizon and frozen encoder |

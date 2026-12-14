@@ -232,4 +232,4 @@ Matched finite-cohort subsampling across four frozen checkpoints; normalized/raw
 
 ## v0.5.0.4 — View / token sampling ablation
 
-Four matched arms at fixed lambda, batch size and initialization; strict baseline replay, one-factor changes to global/local token budgets or local crop scale. See [protocol and commands](docs/logs/v0.5.0.4.md). Execution pending.
+Four matched arms at fixed lambda, batch size and initialization; strict baseline replay, one-factor changes to global/local token budgets or local crop scale. See [protocol and commands](docs/logs/v0.5.0.4.md). 168 tests, four-arm execution and artifact verification PASS; scientific QA pending.
