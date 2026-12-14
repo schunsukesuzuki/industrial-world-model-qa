@@ -6,7 +6,7 @@ Baseline: 2026-12-12 JST, v0.2.2. Milestones are evidence-based, not calendar pr
 |---|---|---|---|
 | M0 — Environment and upstream integration | v0.1.0–v0.1.1 | CPU scope passed (reported) | Unit tests, finite training and exact checkpoint readback; native MPS separate |
 | M1 — Authorized data and temporal foundation | v0.2.0–v0.2.3 | In progress | Dataset provenance, strict label validation, training-only dynamics, defensible sampling comparison |
-| M2 — Reproducible video data pipeline | v0.3.0–v0.3.2 | v0.3.0 execution PASS; v0.3.1 tests PASS, real-data overlap gate FAIL; v0.3.1.1 derived exact gate PASS; near review pending; v0.3.2 tracking implemented, execution pending | Sequence-safe dataset, locked splits, leakage audit and immutable run metadata |
+| M2 — Reproducible video data pipeline | v0.3.0–v0.3.2 | v0.3.0 execution PASS; v0.3.1 tests PASS, real-data overlap gate FAIL; v0.3.1.1 derived exact gate PASS; v0.3.2 tracking PASS; near review pending | Sequence-safe dataset, locked splits, leakage audit and immutable run metadata |
 | M3 — Baseline and representation quality | v0.4.0–v0.5.1 | Planned | Reproducible controls and held-out representation diagnostics |
 | M4 — Predictive visual dynamics | v0.6.0–v0.6.2 | Planned | Persistence/ridge/learned prediction comparison and calibrated score interface |
 | M5 — Transfer and robustness | v0.7.0–v0.7.1 | Planned | Controlled sim-to-real comparisons, ablations and failure analysis |
@@ -28,6 +28,8 @@ Exit checks:
 - Keep FPS unknown if not verified. Do not require periodicity to exist merely to pass execution; if periodic evidence is weak, use a conservative documented sampling baseline and test alternatives.
 
 ## M2 — Dataset and experiment contract
+
+Observed v0.3.2: 90 tests PASS, experiment registration PASS and independent verification PASS (data_replay=true). Tracking execution milestone complete. M2 scientific leakage review remains open; model comparison not approved.
 
 Observed v0.3.1.1: 80 tests PASS; derived exact gate PASS, 2 videos / 252 frames quarantined, 0 retained cross-partition hashes, fit-only revalidation completed. Original strict FAIL preserved. Near review and experiment tracking remain pending; model comparison not approved.
 

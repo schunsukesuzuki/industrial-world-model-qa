@@ -196,4 +196,4 @@ See [v0.3.1.1 specification](docs/logs/v0.3.1.1.md). Target-machine results: 80 
 
 ## v0.3.2 — Experiment tracking
 
-Local content-addressed registration and verification of the derived cohort; independently pinned split and record digests, source inventories, recorder code and environment. Near-duplicate review remains pending; no model comparison approved. See [v0.3.2 specification and commands](docs/logs/v0.3.2.md). Target-machine execution pending.
+Local content-addressed registration and verification of the derived cohort; independently pinned split and record digests, source inventories, recorder code and environment. Near-duplicate review remains pending; no model comparison approved. See [v0.3.2 specification and commands](docs/logs/v0.3.2.md). Target-machine results: 90 tests PASS; registration and independent verification PASS; data replay verified. Near review remains pending.
