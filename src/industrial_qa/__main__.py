@@ -122,7 +122,10 @@ def main():
     dynamics.add_parser(sub)
     from . import sampling
     sampling.add_parser(sub)
+    from . import video
+    video.add_parser(sub)
     a=p.parse_args()
+    if a.cmd=='ipad-loader': video.execute(a); return
     if a.cmd=='ipad-sampling': sampling.execute(a); return
     if a.cmd=='ipad-dynamics': dynamics.execute(a); return
     if a.cmd in ('ipad-fetch','ipad-profile'): execute(a); return
