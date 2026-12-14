@@ -22,7 +22,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.3.2 | Experiment tracking | 90 tests PASS; registration and independent replay PASS; model-specific extension pending |
 | v0.4.0 | Random ViT-Tiny representation | 99 tests, fit-only Encoder smoke and sealed record verification PASS; comparative QA pending |
 | v0.4.0.1 | Latent covariance diagnostics | Added decision: separate pooled, within- and between-device variation using saved v0.4.0 features; 106 tests, covariance decomposition and artifact verification PASS; comparative QA pending |
-| v0.4.1 | Anomaly baselines | Motion/pixel and frozen random-feature scores with common evaluation interface |
+| v0.4.1 | Anomaly baselines | Implemented: common fit-only sequence-excluded pooled/device score interface, exact pixel replay; execution pending; comparative QA blocked |
 | v0.5.0 | Industrial self-supervised representation | Train LeVJEPA-Tiny on normal training clips only; numerical and anti-collapse diagnostics |
 | v0.5.1 | Representation assessment | Held-out invariance, covariance/effective rank, temporal sensitivity and compute |
 | v0.6.0 | Latent dynamics baseline | Persistence and linear/ridge prediction of future embeddings |

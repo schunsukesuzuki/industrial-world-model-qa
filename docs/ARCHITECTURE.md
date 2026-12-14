@@ -75,6 +75,7 @@ Compare to motion-energy and non-predictive latent-distance baselines. The resid
 ## Interfaces and invariants
 
 - Clip metadata: dataset revision/manifest digest, device, sequence, split, original frame indices, preprocessing version and input tensor layout. No cross-sequence padding or silent boundary crossing.
+- v0.4.1 baseline artifact: clip identity, feature matrix, method, reference mode, query-video exclusion, reference count, score or abstention, source record and pixel digest. Fit-only implementation; no comparative approval.
 - Representation artifact: encoder checkpoint digest, upstream commit, feature dimension, readout/patch selection and inference configuration.
 - Prediction artifact: target frame index, history indices, horizon, predictor ID, residual, valid/invalid status and reason. Warm-up or unscored frames remain missing, not normal.
 - Evaluation: join on exact dataset/device/sequence/frame identity; preserve original label convention and score direction. Compare models on common eligible frames and record coverage. Use separately versioned evaluator and immutable label/split manifests.
