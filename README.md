@@ -265,3 +265,7 @@ Four predictor schedules on all nine sealed frozen representations, matched full
 ## v0.7.1 — Robustness and ablations
 
 [Protocol and reproduction](docs/logs/v0.7.1.md): paired real-video subsets, adaptation, amplitude, regularization, query perturbation and context controls; parent replay. 274 tests, target execution and standalone verification PASS. Fit-only, no scientific approval.
+
+## v0.8.0 — Independent QA
+
+[Protocol and reproduction](docs/logs/v0.8.0.md). Independent sealed-score audit, descriptive uncertainty, failure cases, artificial frame/event metric checks. Target execution pending; official test locked.

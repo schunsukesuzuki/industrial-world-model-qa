@@ -164,7 +164,10 @@ def main():
     sim_to_real.add_parsers(sub)
     from . import transfer_robustness
     transfer_robustness.add_parsers(sub)
+    from . import independent_qa
+    independent_qa.add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-independent-qa','ipad-independent-qa-verify'): independent_qa.execute(a); return
     if a.cmd in ('ipad-transfer-robustness','ipad-transfer-robustness-verify'): transfer_robustness.execute(a); return
     if a.cmd in ('ipad-sim-to-real','ipad-sim-to-real-verify'): sim_to_real.execute(a); return
     if a.cmd in ('ipad-temporal-review','ipad-temporal-review-verify'): temporal_review.execute(a); return
