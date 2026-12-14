@@ -16,7 +16,7 @@ These records capture target-machine validation, quantitative evidence, limitati
 | [v0.3.1](v0.3.1.md) | Grouped split and leakage QA | 73 tests PASS; real-data gate FAIL (50 cross-partition hashes) | 2026-12-14 |
 | [v0.3.1.1](v0.3.1.1.md) | Graph-based data quarantine | 80 tests PASS; derived exact gate PASS (50 to 0); near review pending | 2026-12-14 |
 | [v0.3.2](v0.3.2.md) | Experiment tracking and reproducibility harness | 90 tests PASS; registration and independent verification PASS | 2026-12-14 |
-| [v0.4.0](v0.4.0.md) | Frozen random ViT-Tiny | 99 tests and actual Encoder smoke PASS; independent artifact verification pending | 2026-12-14 |
+| [v0.4.0](v0.4.0.md) | Frozen random ViT-Tiny | 99 tests, actual Encoder smoke and independent artifact verification PASS | 2026-12-14 |
 
 For future versions, use one Markdown file per version with: objective, environment/provenance, implementation, reproduction commands, run IDs, results, gate status, limitations, and decision/next step. Distinguish execution integrity from scientific hypothesis validation. Record only observed results; mark unverified items explicitly. Keep large artifacts, external data, credentials and machine-specific private paths out of the logs.
 
