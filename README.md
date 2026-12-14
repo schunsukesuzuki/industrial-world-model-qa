@@ -1,6 +1,6 @@
 # Industrial World Model QA — v1.0.0
 
-A non-commercial research harness for lightweight video representation learning and independent QA. Current version v1.0.0 adds a local research release packet: source archive, digest manifest, aggregate evidence and independently replayable verification. Release-packet execution pending. v0.9.0 demo generation and standalone verification PASS; initial browser rendering observed, full interaction check unreported. v0.8.0 target execution and standalone verification PASS; v0.8.1 Docker CPU execution and standalone verification PASS; native MPS unverified. Official test remains locked and scientific validation is pending. No external data or anomaly benchmark is bundled.
+A non-commercial research harness for lightweight video representation learning and independent QA. Current version v1.0.0 adds a local research release packet: source archive, digest manifest, aggregate evidence and independently replayable verification. 338 tests, release-packet generation and standalone verification PASS (Docker CPU). v0.9.0 demo generation and standalone verification PASS; initial browser rendering observed, full interaction check unreported. v0.8.0 target execution and standalone verification PASS; v0.8.1 Docker CPU execution and standalone verification PASS; native MPS unverified. Official test remains locked and scientific validation is pending. No external data or anomaly benchmark is bundled.
 
 ## Research plan and architecture
 
@@ -280,4 +280,6 @@ Four predictor schedules on all nine sealed frozen representations, matched full
 
 ## v1.0.0 — Research release
 
-[Research findings and limitations](docs/RESEARCH_RELEASE.md) · [Reproducibility guide](docs/REPRODUCIBILITY.md) · [Version log](docs/logs/v1.0.0.md). A local source snapshot and aggregate research evidence, not a pretrained model or dataset distribution. Implementation complete; release-packet target execution pending. Scientific validation pending, no anomaly threshold, official test locked, native MPS unverified. No commercial or production clearance.
+[Research findings and limitations](docs/RESEARCH_RELEASE.md) · [Reproducibility guide](docs/REPRODUCIBILITY.md) · [Version log](docs/logs/v1.0.0.md). A local source snapshot and aggregate research evidence, not a pretrained model or dataset distribution. CPU engineering release complete: 338 tests, 111-file source archive, 180 aggregate condition/config rows, generation and standalone verification PASS. Scientific validation pending, no anomaly threshold, official test locked, native MPS unverified. No commercial or production clearance.
+
+The observed release packet was generated from source commit `a4b6463112876e345b059f77f68ad54c6bb9e7ac`; its sealed record SHA-256 is `fd5fec11cf675945fe454eb7a9beb578c5a55667a628d0659b242191e2eb6e32`. See the version log for exact run IDs and verification scope. The subsequent documentation-only closeout does not change the historical archive or claim a new execution.

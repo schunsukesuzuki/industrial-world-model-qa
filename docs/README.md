@@ -17,7 +17,7 @@ The project is a non-commercial research harness for lightweight industrial vide
 
 The versioned logs are authoritative for observed results. Planning documents are authoritative for intended scope and proposed protocol, subject to explicit revision. A successful execution gate does not imply scientific success. Record design changes and their rationale in the relevant version log before adopting them.
 
-Current engineering milestone: v1.0.0 release packet implementation; target execution and verification pending. Scientific validation and locked test remain pending.
+Current engineering milestone: v1.0.0 CPU research release generation and standalone verification PASS (338 tests). Scientific validation and locked test remain pending.
 
 - [RESEARCH_RELEASE.md](RESEARCH_RELEASE.md): observed architecture, research findings, negative results, limitations and scope.
 - [REPRODUCIBILITY.md](REPRODUCIBILITY.md): release generation, verification, prerequisites and clean-checkout reproduction boundaries.

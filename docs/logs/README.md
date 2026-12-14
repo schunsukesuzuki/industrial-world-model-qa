@@ -45,4 +45,4 @@ For algorithm-bearing versions, include a mathematical or procedural specificati
 
 [v0.9.0 — Integrated research demo](v0.9.0.md): 319 tests, generation and standalone verification PASS; initial browser rendering observed; interactive smoke check unreported.
 
-[v1.0.0 — Research release](v1.0.0.md): implementation complete; target generation and standalone verification pending; scientific gate locked.
+[v1.0.0 — Research release](v1.0.0.md): 338 tests, release generation, archive/aggregate replay and standalone verification PASS; CPU engineering release complete; scientific gate locked (2026-12-15 JST).

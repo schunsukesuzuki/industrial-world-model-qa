@@ -21,7 +21,7 @@ PIN=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["record_sh
 docker compose exec -T lab python -m industrial_qa ipad-research-release-verify --run "$REL" --record-sha256 "$PIN"
 ```
 
-Prefer previously retained independent pins; extracting one from a local gate establishes local consistency, not external authenticity. The exact v0.9.0 demo pin was not supplied in the maintainer console excerpt. The CLI requires clean Git status (including untracked nonignored files); if dirty, preserve local changes and resolve them explicitly, do not delete them to satisfy the gate.
+Prefer previously retained independent pins; extracting one from a local gate establishes local consistency, not external authenticity. The exact v0.9.0 demo pin was subsequently reported: `191c7711a491eba96baa80ca385f964da127eeb3721b79a34ff5d72aa3271797`. The CLI requires clean Git status (including untracked nonignored files); if dirty, preserve local changes and resolve them explicitly, do not delete them to satisfy the gate.
 
 ## Packet contents
 
@@ -39,3 +39,7 @@ Source ZIP timestamps and member order fixed; compressed bytes may vary with zli
 ## Historical replay path
 
 Start with [versioned logs](logs/README.md), [architecture](ARCHITECTURE.md) and [roadmap](ROADMAP.md). Original acquisition/profile, group split strict failure, derived quarantine, registry, representation and ablations, causal prediction, residual diagnostics, review and transfer all have version-specific commands and evidence. Restore each version's matching commit/branch if running historical experiments; do not assume current dependency availability or identical floating-point/hardware timing. Preserve old pins and records; fresh executions generate distinct UTC run IDs. Do not use official validation/test data for calibration or scientific evaluation until authorization and protocol prerequisites are resolved. Current release only verifies local sealed ancestors; no external attestation or independent end-to-end reproduction.
+
+## Observed release replay reference
+
+Release run `20261214T150808961380Z_ipad-research-release`, record SHA-256 `fd5fec11cf675945fe454eb7a9beb578c5a55667a628d0659b242191e2eb6e32`; standalone verification `20261214T150850003488Z_ipad-research-release-verify` PASS. Archived source commit `a4b6463112876e345b059f77f68ad54c6bb9e7ac`. Later documentation edits do not change this archive. Re-running from a different clean commit creates a new packet and pin; do not expect the same record digest across runs.

@@ -105,3 +105,5 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 - v0.9.0: 319 tests, demo generation and standalone artifact verification PASS; initial browser-rendered PDF observed. Interactive selector/button smoke check unreported, scientific test locked; release preparation next.
 
 - v1.0.0 local release packet implementation: source snapshot, aggregate evidence, reproducibility and limitations; target generation and standalone verification pending. No scientific, MPS, full browser-interaction or redistribution clearance.
+
+- v1.0.0 final CPU engineering exit (2026-12-15 JST): 338 tests PASS (34.49 s), release generation PASS (6.150 s), 111 source files / 381092 ZIP bytes, 180 aggregate rows and standalone verification PASS. See version log for record pins. Scientific evaluation, native MPS, full browser interaction, clean-room reproduction and rights clearance remain pending. Historical archive retained at its original source commit.

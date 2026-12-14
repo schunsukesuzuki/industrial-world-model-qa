@@ -2,7 +2,7 @@
 
 ## Status and contribution
 
-Non-commercial exploratory research harness for lightweight visual representation learning, causal latent forecasting, predictive residual diagnostics and independent evaluation. This is a software/research release, not a validated industrial anomaly detector, action-conditioned simulator, safety system or production service. CPU engineering evidence through v0.9.0 is observed; v1.0.0 release-packet execution pending. No new dataset, weights or externally certified rights are supplied.
+Non-commercial exploratory research harness for lightweight visual representation learning, causal latent forecasting, predictive residual diagnostics and independent evaluation. This is a software/research release, not a validated industrial anomaly detector, action-conditioned simulator, safety system or production service. CPU engineering evidence through v1.0.0 is observed; release-packet generation and standalone verification PASS. No new dataset, weights or externally certified rights are supplied.
 
 ## Implemented architecture
 
@@ -64,7 +64,7 @@ Primary evidence: [v0.2.2](logs/v0.2.2.md), [v0.2.3](logs/v0.2.3.md), [v0.5.0](l
 | v0.8.0 | 291 tests, 4.976 s independent audit, 69,120 method errors; artificial frame/event fixture PASS; standalone PASS |
 | v0.8.1 | 302 tests, 11.492 s resource run, CPU float32 parity and standalone PASS |
 | v0.9.0 | 319 tests, demo generation and deterministic verification PASS; initial browser rendering observed |
-| v1.0.0 | Release packet generation and verification implemented; target evidence pending |
+| v1.0.0 | 338 tests, 6.150 s release generation, 111-file source archive, aggregate replay and standalone verification PASS |
 
 Mac Studio M1 Docker CPU: prepared Torch float32 resident median B1 .04990–.05873 ms and B16 .62396–.84483 ms, with 16 distinct fold predictors; excludes image decode, encoder and coefficient setup. QA score audit 155.016 ms median / 74,315.1 rows/s (excludes provenance, parsing, bootstrap and writes); cumulative process high-water RSS 293.74 MiB. MPS unavailable in Docker, native MPS unverified. Thirty repetitions do not establish a tail SLA. See [resource log](logs/v0.8.1.md).
 
@@ -75,3 +75,7 @@ Separate engineering integrity from scientific validation. Review near-duplicate
 ## Use and distribution
 
 Repository has no general-purpose license grant established here. Do not infer commercial or redistribution permission from public visibility or research intent. Data, model weights, checkpoints, derived contact sheets and raw scores remain local; third-party code/models/data subject to their own terms. Release packet is local by default; source archive includes selected tracked text/code and version logs; aggregate evidence may still require rights review. No certification of redistribution rights, safety, compliance or production readiness. See [reproducibility](REPRODUCIBILITY.md).
+
+## Final engineering closeout — 2026-12-15 JST
+
+The local release packet and independent verifier passed on the target Docker CPU environment. The archived source commit is `a4b6463112876e345b059f77f68ad54c6bb9e7ac`; see [v1.0.0 log](logs/v1.0.0.md) for source and release pins. This documentation update is retrospective and does not regenerate the historical archive. Scientific validation remains pending.
