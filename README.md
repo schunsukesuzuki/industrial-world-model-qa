@@ -240,4 +240,4 @@ Read-only matched fit-cohort assessment of nine distinct representation conditio
 
 ## v0.6.0 — Causal latent dynamics baselines
 
-Nine frozen representation conditions; causal-prefix re-extraction, same-device leave-one-video-out forecasting with persistence, constant velocity and direct dual ridge. See [protocol and commands](docs/logs/v0.6.0.md). Execution pending; scientific QA remains blocked.
+Nine frozen representation conditions; causal-prefix re-extraction, same-device leave-one-video-out forecasting with persistence, constant velocity and direct dual ridge. See [protocol and commands](docs/logs/v0.6.0.md). 188 tests, causal prediction and artifact verification PASS; scientific QA pending; scientific QA remains blocked.

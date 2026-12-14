@@ -30,7 +30,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.5.0.3 | Frozen masked-view ECF diagnostics | Matched B=4,8,16,32 and finite-cohort reference; 158 tests, ECF and artifact verification PASS |
 | v0.5.0.4 | View / token sampling ablation | Four matched arms and strict baseline replay; 168 tests, four-arm execution and artifact verification PASS; scientific QA pending |
 | v0.5.1 | Representation assessment | Implemented fit-only nine-condition assessment with device identity, within-device geometry, motion proxy and temporal lag; 178 tests and nine-condition assessment PASS; separate artifact verification status pending; held-out assessment deferred until review |
-| v0.6.0 | Latent dynamics baseline | Implemented causal-prefix audit, persistence, constant velocity and direct dual ridge, fit-only video-excluded evaluation; execution pending |
+| v0.6.0 | Latent dynamics baseline | Implemented causal-prefix audit, persistence, constant velocity and direct dual ridge, fit-only video-excluded evaluation; 188 tests, causal prediction and artifact verification PASS; scientific QA pending |
 | v0.6.1 | Lightweight latent predictor | Small learned temporal predictor, compared with identical horizon and frozen encoder |
 | v0.6.2 | Predictive anomaly score | Forecast residual, validation-only normalization and thresholds; optional score ablation |
 | v0.7.0 | Sim-to-real transfer | Synthetic-only, real-only and synthetic-pretrain/real-adapt matched-budget comparison |
