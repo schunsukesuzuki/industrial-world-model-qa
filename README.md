@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.5.0.3
+# Industrial World Model QA — v0.5.0.4
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -229,3 +229,7 @@ Four matched fixed-seed arms, baseline replay gate, checkpoint verification and 
 ## v0.5.0.3 — Frozen masked-view ECF diagnostics
 
 Matched finite-cohort subsampling across four frozen checkpoints; normalized/raw SIGReg and theoretical ECF error, upstream formula checks, eval-mode BatchNorm. 158 tests, ECF diagnostics and artifact verification PASS; scientific QA pending. See [algorithm and results](docs/logs/v0.5.0.3.md).
+
+## v0.5.0.4 — View / token sampling ablation
+
+Four matched arms at fixed lambda, batch size and initialization; strict baseline replay, one-factor changes to global/local token budgets or local crop scale. See [protocol and commands](docs/logs/v0.5.0.4.md). Execution pending.
