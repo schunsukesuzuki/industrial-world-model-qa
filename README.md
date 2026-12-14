@@ -236,4 +236,4 @@ Four matched arms at fixed lambda, batch size and initialization; strict baselin
 
 ## v0.5.1 — Representation assessment
 
-Read-only matched fit-cohort assessment of nine distinct representation conditions, device identity probe, within-device pixel and reference CKA, motion proxy association and temporal lag geometry. See [protocol and commands](docs/logs/v0.5.1.md). Execution pending; held-out scientific QA remains blocked.
+Read-only matched fit-cohort assessment of nine distinct representation conditions, device identity probe, within-device pixel and reference CKA, motion proxy association and temporal lag geometry. See [protocol and commands](docs/logs/v0.5.1.md). 178 tests and nine-condition assessment PASS; separate artifact verification status pending; held-out scientific QA remains blocked.
