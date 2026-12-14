@@ -31,7 +31,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.5.0.4 | View / token sampling ablation | Four matched arms and strict baseline replay; 168 tests, four-arm execution and artifact verification PASS; scientific QA pending |
 | v0.5.1 | Representation assessment | Implemented fit-only nine-condition assessment with device identity, within-device geometry, motion proxy and temporal lag; 178 tests and nine-condition assessment PASS; separate artifact verification status pending; held-out assessment deferred until review |
 | v0.6.0 | Latent dynamics baseline | Implemented causal-prefix audit, persistence, constant velocity and direct dual ridge, fit-only video-excluded evaluation; 188 tests, causal prediction and artifact verification PASS; scientific QA pending |
-| v0.6.1 | Lightweight latent predictor | Fold-local PCA, mean displacement, matched linear/RBF ridge and shifted-target control; sealed v0.6.0 score replay; execution pending |
+| v0.6.1 | Lightweight latent predictor | Fold-local PCA, mean displacement, matched linear/RBF ridge and shifted-target control; sealed v0.6.0 score replay; 199 tests, nine-condition execution and parent replay PASS; standalone verification pending |
 | v0.6.2 | Predictive anomaly score | Forecast residual, validation-only normalization and thresholds; optional score ablation |
 | v0.7.0 | Sim-to-real transfer | Synthetic-only, real-only and synthetic-pretrain/real-adapt matched-budget comparison |
 | v0.7.1 | Robustness and ablations | Sampling, regularization, horizon, adaptation and perturbation checks |

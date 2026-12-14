@@ -244,4 +244,4 @@ Nine frozen representation conditions; causal-prefix re-extraction, same-device 
 
 ## v0.6.1 — Lightweight nonlinear latent predictor
 
-Fold-local PCA, mean displacement, matched linear and Gaussian kernel ridge, and shifted-target controls on sealed causal latents. See [protocol and commands](docs/logs/v0.6.1.md). Execution pending; scientific QA remains blocked.
+Fold-local PCA, mean displacement, matched linear and Gaussian kernel ridge, and shifted-target controls on sealed causal latents. See [protocol and commands](docs/logs/v0.6.1.md). 199 tests, nine-condition execution and parent replay PASS; standalone verification pending; scientific QA remains blocked.
