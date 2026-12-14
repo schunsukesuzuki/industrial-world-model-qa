@@ -212,4 +212,4 @@ Fit-only pixel, motion and saved random readout RMSE scores with pooled and devi
 
 ## v0.4.2 — Frozen pretrained DINOv2 control
 
-Pinned DINOv2 ViT-S/14, fit-only exact pixel replay, frame CLS and temporal mean, covariance decomposition and sequence-excluded scoring. 121 tests, actual inference and artifact verification PASS; numerical metrics not yet supplied. See [algorithm and execution log](docs/logs/v0.4.2.md).
+Pinned DINOv2 ViT-S/14, fit-only exact pixel replay, frame CLS and temporal mean, covariance decomposition and sequence-excluded scoring. 121 tests, actual inference and artifact verification PASS; 64/64 scores, numerical diagnostics recorded. See [algorithm and execution log](docs/logs/v0.4.2.md).
