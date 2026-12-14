@@ -119,9 +119,13 @@ def test_train_only_gate_and_locked_loader(tmp_path):
     with pytest.raises(ValueError,match="Only fit"): load_partition(root,out,"locked_test",sha)
     with pytest.raises(ValueError,match="lock or gate"): load_partition(root,out,"fit","0"*64)
     lock=json.loads((out/"split_manifest.json").read_text())
-    lock["assignments"][0]["partition"]="locked_test"
+    # Select a fit row explicitly: lexicographic ordering puts test before train.
+    row=next(row for row in lock["assignments"] if row["partition"]=="fit")
+    assert row["official_split"]=="train"
+    row["partition"]="locked_test"
     write_json(out/"split_manifest.json",lock)
     newsha=digest(out/"split_manifest.json")
+    assert newsha!=sha  # Ensure this fixture actually changes the locked assignment.
     write_json(out/"gate.json",dict(version=VERSION,**(result|{"split_manifest_sha256":newsha})))
     with pytest.raises(ValueError,match="does not replay"): load_partition(root,out,"fit",newsha)
 
