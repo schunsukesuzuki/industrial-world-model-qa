@@ -87,3 +87,5 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 
 - v0.7.0: 259 tests, execution and standalone verification PASS; H5 pending.
 - v0.7.1: sample efficiency and one-factor robustness implemented; target execution and scientific review pending.
+
+- v0.7.1 observed: 274 tests PASS; nine-condition, 20-config execution PASS, 11,520 forecast rows; parent and full-budget replay PASS. Full report, pin and standalone verification pending; scientific exit pending.
