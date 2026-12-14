@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.4.0
+# Industrial World Model QA — v0.4.0.1
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -201,3 +201,7 @@ Local content-addressed registration and verification of the derived cohort; ind
 ## v0.4.0 — Frozen random ViT-Tiny
 
 Bounded fit-only full-token inference using the locked upstream LeVJEPA Encoder, random seeded weights and no training. Default 32 clips; saved readout/patch arrays, checkpoint replay, covariance diagnostics and sealed parent-linked model record. See [v0.4.0 specification and commands](docs/logs/v0.4.0.md). Target-machine results: 99 tests PASS, actual upstream Encoder smoke PASS (32 clips, 4.28 s extraction, zero first-batch replay error). Independent artifact verification PASS twice; no model comparison approved.
+
+## v0.4.0.1 — Latent covariance decomposition
+
+Read-only decomposition of sealed v0.4.0 readouts and frame-mean patch features into within/between-device sample covariance, device-specific effective rank and global PC1 attribution. Reversal distances joined by explicit clip identity. No new model inference or raw image decoding. See [algorithm and commands](docs/logs/v0.4.0.1.md). Implementation; target-machine execution pending. Comparative QA remains blocked.

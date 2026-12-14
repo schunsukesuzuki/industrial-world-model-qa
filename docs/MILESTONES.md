@@ -7,7 +7,7 @@ Baseline: 2026-12-12 JST, v0.2.2. Milestones are evidence-based, not calendar pr
 | M0 — Environment and upstream integration | v0.1.0–v0.1.1 | CPU scope passed (reported) | Unit tests, finite training and exact checkpoint readback; native MPS separate |
 | M1 — Authorized data and temporal foundation | v0.2.0–v0.2.3 | In progress | Dataset provenance, strict label validation, training-only dynamics, defensible sampling comparison |
 | M2 — Reproducible video data pipeline | v0.3.0–v0.3.2 | v0.3.0 execution PASS; v0.3.1 tests PASS, real-data overlap gate FAIL; v0.3.1.1 derived exact gate PASS; v0.3.2 tracking PASS; near review pending | Sequence-safe dataset, locked splits, leakage audit and immutable run metadata |
-| M3 — Baseline and representation quality | v0.4.0–v0.5.1 | v0.4.0 pytest, Encoder smoke and artifact verification PASS; comparative QA blocked | Reproducible controls and held-out representation diagnostics |
+| M3 — Baseline and representation quality | v0.4.0–v0.5.1 | v0.4.0 execution PASS; v0.4.0.1 covariance diagnostics implemented, execution pending; comparative QA blocked | Reproducible controls and held-out representation diagnostics |
 | M4 — Predictive visual dynamics | v0.6.0–v0.6.2 | Planned | Persistence/ridge/learned prediction comparison and calibrated score interface |
 | M5 — Transfer and robustness | v0.7.0–v0.7.1 | Planned | Controlled sim-to-real comparisons, ablations and failure analysis |
 | M6 — Independent QA and resource evaluation | v0.8.0–v0.8.1 | Planned | Locked evaluation, group-aware uncertainty, reproducible score replay and measured resource profile |
