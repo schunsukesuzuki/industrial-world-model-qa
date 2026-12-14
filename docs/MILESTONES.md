@@ -7,7 +7,7 @@ Baseline: 2026-12-12 JST, v0.2.2. Milestones are evidence-based, not calendar pr
 | M0 — Environment and upstream integration | v0.1.0–v0.1.1 | CPU scope passed (reported) | Unit tests, finite training and exact checkpoint readback; native MPS separate |
 | M1 — Authorized data and temporal foundation | v0.2.0–v0.2.3 | In progress | Dataset provenance, strict label validation, training-only dynamics, defensible sampling comparison |
 | M2 — Reproducible video data pipeline | v0.3.0–v0.3.2 | v0.3.0 execution PASS; v0.3.1 tests PASS, real-data overlap gate FAIL; v0.3.1.1 derived exact gate PASS; v0.3.2 tracking PASS; near review pending | Sequence-safe dataset, locked splits, leakage audit and immutable run metadata |
-| M3 — Baseline and representation quality | v0.4.0–v0.5.1 | v0.4.0 implemented; execution pending; comparative QA blocked | Reproducible controls and held-out representation diagnostics |
+| M3 — Baseline and representation quality | v0.4.0–v0.5.1 | v0.4.0 pytest and Encoder smoke PASS; artifact verification pending; comparative QA blocked | Reproducible controls and held-out representation diagnostics |
 | M4 — Predictive visual dynamics | v0.6.0–v0.6.2 | Planned | Persistence/ridge/learned prediction comparison and calibrated score interface |
 | M5 — Transfer and robustness | v0.7.0–v0.7.1 | Planned | Controlled sim-to-real comparisons, ablations and failure analysis |
 | M6 — Independent QA and resource evaluation | v0.8.0–v0.8.1 | Planned | Locked evaluation, group-aware uncertainty, reproducible score replay and measured resource profile |
@@ -40,6 +40,8 @@ Observed v0.3.0 (2026-12-14): 62 pytest tests PASS, real-data loader gate PASS, 
 Require sequence boundary, deterministic sampling and invalid-index tests; group-level train/validation split and official test isolation; exact duplicate checks and near-duplicate risk review; recorded earlier exploratory exposure; split/config/run digests and reproducible artifact retrieval. No model comparison with unresolved leakage.
 
 ## M3 — Representation and non-predictive controls
+
+Observed v0.4.0: 99 tests PASS, real upstream Encoder smoke PASS, 32 distinct fit videos, zero first-batch checkpoint replay error. Readout effective rank 1.1745; strong pooled covariance concentration. Independent artifact verification and near-duplicate review pending; no comparative approval.
 
 Require reproducible motion and random-feature baselines; normal-only training with locked upstream architecture; held-out numerical, variance, covariance and temporal sensitivity diagnostics. Log compute and seeds. If collapse or non-useful representations are observed, investigate and report before increasing capacity. Representation training PASS does not imply H3 is supported.
 
