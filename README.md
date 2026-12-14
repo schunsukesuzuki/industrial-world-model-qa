@@ -248,4 +248,4 @@ Fold-local PCA, mean displacement, matched linear and Gaussian kernel ridge, and
 
 ## v0.6.2 — Predictive residual diagnostics
 
-Nested video-excluded reference residuals, robust MAD and empirical rank scores across four horizons. Fit only; no anomaly decisions or thresholds. See [protocol](docs/logs/v0.6.2.md). Execution pending.
+Nested video-excluded reference residuals, robust MAD and empirical rank scores across four horizons. Fit only; no anomaly decisions or thresholds. See [protocol](docs/logs/v0.6.2.md). 211 tests, nested residual execution, parent replay and standalone verification PASS; scientific QA pending.

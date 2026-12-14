@@ -32,7 +32,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.5.1 | Representation assessment | Implemented fit-only nine-condition assessment with device identity, within-device geometry, motion proxy and temporal lag; 178 tests and nine-condition assessment PASS; separate artifact verification status pending; held-out assessment deferred until review |
 | v0.6.0 | Latent dynamics baseline | Implemented causal-prefix audit, persistence, constant velocity and direct dual ridge, fit-only video-excluded evaluation; 188 tests, causal prediction and artifact verification PASS; scientific QA pending |
 | v0.6.1 | Lightweight latent predictor | Fold-local PCA, mean displacement, matched linear/RBF ridge and shifted-target control; sealed v0.6.0 score replay; 199 tests, nine-condition execution, parent replay and standalone verification PASS; scientific QA pending |
-| v0.6.2 | Predictive residual diagnostics | Nested fit-only reference residuals, robust MAD, rank and horizon aggregation implemented; execution pending; validation calibration deferred until review |
+| v0.6.2 | Predictive residual diagnostics | Nested fit-only reference residuals, robust MAD, rank and horizon aggregation implemented; 211 tests, nested residual execution, parent replay and standalone verification PASS; scientific QA pending; validation calibration deferred until review |
 | v0.7.0 | Sim-to-real transfer | Synthetic-only, real-only and synthetic-pretrain/real-adapt matched-budget comparison |
 | v0.7.1 | Robustness and ablations | Sampling, regularization, horizon, adaptation and perturbation checks |
 | v0.8.0 | Independent QA and locked test evaluation | Replayable scorer/evaluator, uncertainty, frame and event metrics, failure cases |

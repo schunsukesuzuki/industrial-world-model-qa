@@ -69,4 +69,4 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 
 - v0.6.1: lightweight nonlinear predictor and context controls implemented; 199 tests, nine-condition execution, parent replay and standalone verification PASS; scientific QA pending. Fit-only; no held-out approval.
 
-- v0.6.2: nested fit-only predictive residual diagnostics implemented; execution pending. No calibrated threshold or anomaly decision.
+- v0.6.2: nested fit-only predictive residual diagnostics implemented; 211 tests, nested residual execution, parent replay and standalone verification PASS; scientific QA pending. No calibrated threshold or anomaly decision.
