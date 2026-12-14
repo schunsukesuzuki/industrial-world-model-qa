@@ -110,3 +110,68 @@ def test_html_escape_and_report(tmp_path):
     text=(tmp_path/"index.html").read_text()
     assert "a&lt;script&gt;" in text and "a<script>" not in text
     assert "clip_5.png" in text and "null" in text
+
+
+def test_test_key_rejected_before_read():
+    a,b,p,g,part=fixture()
+    test=("R01","test","02")
+    g[test]=g[b];part[test]="validation";p["b"]=list(test)
+    with pytest.raises(ValueError):
+        d.pair_diagnostics(p,g,part,read=lambda _:pytest.fail("test decode forbidden"))
+
+
+def test_malformed_scores():
+    row,s=score_fixture()
+    s["methods"]["ridge"]["horizons"][0]["rank_score"]=float("nan")
+    with pytest.raises(ValueError):
+        d.clip_scores([row],{"random":[s]},["random"])
+
+
+def test_packet_and_verify_synthetic(tmp_path,monkeypatch):
+    from types import SimpleNamespace
+    from industrial_qa import core, registry, quarantine, predictive_residual, pretrained
+    root=tmp_path/"data";root.mkdir()
+    run=tmp_path/"residual";run.mkdir()
+    track=tmp_path/"track";track.mkdir()
+    q=tmp_path/"quarantine";q.mkdir()
+    out=tmp_path/"review";out.mkdir()
+    a=("R01","train","1");b=("R01","train","2")
+    groups={}
+    for key in (a,b):
+        frames=[]
+        for i in range(10):
+            path=root/f"{key[2]}_{i}.png"
+            Image.new("RGB",(16,16),(i*20,0,0)).save(path)
+            frames.append(path)
+        groups[key]=frames
+    p=dict(a=list(a),b=list(b),partition_a="fit",partition_b="validation",
+           min_hamming=1,frame_a=4,frame_b=4,matching_pairs=3,
+           sampled_a=5,sampled_b=5,matched_a=3,matched_b=3)
+    near=dict(sampled_test_frames=0,test_perceptual_audited=False,flagged_pairs=1,hamming_threshold=4,pairs=[p])
+    core.write_json(q/"near_duplicates.json",near)
+    row,s=score_fixture()
+    row.update(partition="fit",start=0,positions=list(range(8)))
+    core.write_json(run/"clips.json",[row])
+    core.write_json(run/"scores.json",{"random":[s]})
+    split="a"*64
+    rec=dict(spec=dict(source_split_sha256=split,conditions=["random"],prefix=4,horizons=[1,2,3,4]),metrics=dict(clips=1))
+    reg=dict(spec=dict(split_manifest_sha256=split,quarantine_run=q.name),
+             inputs=dict(devices=["R01"],fit_sequences=1,validation_sequences=1,
+                         near_duplicate_audit={k:v for k,v in near.items() if k!="pairs"}))
+    monkeypatch.setattr(predictive_residual,"verify_record",lambda *a:rec)
+    monkeypatch.setattr(registry,"verify_record",lambda *a:reg)
+    monkeypatch.setattr(quarantine,"load_partition",lambda root,q,partition,sha:
+                        [(a,groups[a])] if partition=="fit" else [(b,groups[b])])
+    monkeypatch.setattr(registry,"code_identity",lambda:{"content_sha256":"b"*64})
+    monkeypatch.setattr(core,"environment",lambda device:{"device":str(device)})
+    args=SimpleNamespace(residual_run=str(run),residual_sha256="c"*64,
+                         track_run=str(track),track_sha256="d"*64,root=str(root),model_dir=None)
+    result=d.packet(args,out)
+    assert result["metrics"]["near_pairs"]==result["metrics"]["fit_clips"]==1
+    assert result["metrics"]["test_pixels_decoded"]==0
+    assert (out/"pair_0001.png").exists() and (out/"clip_5.png").exists()
+    core.write_json(out/"gate.json",dict(status="PASS",version=d.VERSION,**result))
+    assert d.verify(out,result["record_sha256"])["metrics"]==result["metrics"]
+    (out/"pair_0001.png").write_bytes(b"changed")
+    with pytest.raises(ValueError,match="artifact mismatch"):
+        d.verify(out,result["record_sha256"])

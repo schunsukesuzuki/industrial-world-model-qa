@@ -263,7 +263,7 @@ def packet(args,out):
     partitions.update({k:"validation" for k,p in validation})
     if len(fit)!=reg["inputs"]["fit_sequences"] or len(validation)!=reg["inputs"]["validation_sequences"]:
         raise ValueError("Retained inventory mismatch")
-    if any(k[1]!="train" for k in groups):
+    if (len(groups)!=len(fit)+len(validation) or any(k[1]!="train" for k in groups)):
         raise ValueError("Non-training original group in review")
     near=registry.read_json(q/"near_duplicates.json")
     if (near["sampled_test_frames"]!=0 or near["test_perceptual_audited"]
@@ -273,6 +273,8 @@ def packet(args,out):
     rows=registry.read_json(run/"clips.json")
     if len(rows)!=rec["metrics"]["clips"] or len({(r["device"],r["sequence"]) for r in rows})!=len(rows):
         raise ValueError("Unexpected residual review cohort")
+    if rec["spec"]["prefix"]!=4 or rec["spec"]["horizons"]!=[1,2,3,4]:
+        raise ValueError("Unexpected causal horizon contract")
     conditions=rec["spec"]["conditions"]
     scores=clip_scores(rows,registry.read_json(run/"scores.json"),conditions)
     code=registry.code_identity()
@@ -311,8 +313,7 @@ def packet(args,out):
         image=f"clip_{i}.png"; paths=groups[key]
         sheet([[(paths[j],f'Observed {j}') for j in pos[:4]],
                [(paths[j],f'Target {j}') for j in pos[4:]],
-               [(paths[j],f'Context {j}') for j in context+future] or
-               [(paths[pos[0]],"No extra context")]],out/image)
+               [(paths[j],f'Before {j}') for j in context]+[(paths[j],f'After {j}') for j in future]],out/image)
         clips.append(dict(row,priority=priority,image=image,
                           surrounding_positions=context+future,scores=scores[i],
                           median_rank_by_horizon=horizon_summary(scores[i])))
