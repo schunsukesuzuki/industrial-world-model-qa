@@ -132,7 +132,10 @@ def main():
     registry.add_parsers(sub)
     from . import representation
     representation.add_parser(sub)
+    from . import latent_covariance
+    latent_covariance.add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-latent-covariance','ipad-latent-covariance-verify'): latent_covariance.execute(a); return
     if a.cmd in ('ipad-random-vit','ipad-random-vit-verify'): representation.execute(a); return
     if a.cmd in ('ipad-track','ipad-track-verify'): registry.execute(a); return
     if a.cmd=='ipad-quarantine': quarantine.execute(a); return
