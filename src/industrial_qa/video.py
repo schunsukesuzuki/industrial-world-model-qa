@@ -147,6 +147,32 @@ def policy_arg(value):
         raise ValueError("Policy must be L/s with L=1..128, s=1..64") from exc
 
 
+def sampling_reference(run, meta, devices, groups):
+    """Check explicit v0.2.3 gate and provenance before comparing window counts."""
+    run = Path(run)
+    names = ("experiment.json", "gate.json", "sampling.json")
+    hashes = {name:digest(run/name) for name in names}
+    exp, gate, result = [json.loads((run/name).read_text()) for name in names]
+    cfg = exp["config"]
+    if (exp.get("version") != "0.2.3" or gate.get("version") != "0.2.3"
+            or gate.get("status") != "PASS" or cfg.get("source") != meta
+            or cfg.get("split") != "train" or result.get("devices") != devices
+            or result.get("test_sequences_analyzed") != 0
+            or result.get("train_sequences") != len(groups)
+            or result.get("train_frames") != sum(len(p) for _,p in groups)
+            or any(gate.get(k) != v for k,v in result.items())):
+        raise ValueError("Incompatible sampling reference")
+    index = {}
+    for row in result["policies"]:
+        key = (row["device"],row["length"],row["stride"])
+        if key in index:
+            raise ValueError("Duplicate sampling reference policy")
+        index[key] = row
+    if hashes != {name:digest(run/name) for name in names}:
+        raise ValueError("Sampling artifacts changed during read")
+    return index, dict(run=run.name, sha256=hashes)
+
+
 def analyze(args, out):
     devices = selected_devices(args.devices)
     root = Path(args.root or ROOT/"data"/"ipad"/"_".join(devices)).resolve()
@@ -155,6 +181,7 @@ def analyze(args, out):
         raise ValueError("Requested devices missing from provenance")
     verified = verify_manifest(root, meta)
     groups = list(ordered_train_groups(root/"dataset", devices))
+    reference, reference_info = sampling_reference(args.sampling_run, meta, devices, groups) if getattr(args, 'sampling_run', None) else ({}, None)
     policies = tuple(args.policies or DEFAULT_POLICIES)
     if len(set(policies)) != len(policies):
         raise ValueError("Duplicate policy")
@@ -170,7 +197,8 @@ def analyze(args, out):
                batch_size=args.batch_size, workers=args.workers, seed=args.seed,
                max_batches=args.batches, pixel_contract="RGB uint8 THWC; bilinear square resize",
                normalization="none; deferred to encoder-specific view transform",
-               window_start_step=1, sampling_policy_selected=False)
+               window_start_step=1, sampling_policy_selected=False,
+               sampling_reference=reference_info)
     write_json(out/"experiment.json", exp)
     rows = []
     for dev in devices:
@@ -181,6 +209,13 @@ def analyze(args, out):
             row = dict(device=dev,length=length,stride=stride,windows=len(ds),
                        sequences=len(subset),eligible_sequences=len(ds.groups),
                        index_sha256=index_sha)
+            if reference_info is not None:
+                prior = reference.get((dev,length,stride))
+                if (prior is None or prior["eligible_windows"] != len(ds)
+                        or prior["eligible_sequences"] != len(ds.groups)
+                        or prior["sequences"] != len(subset)):
+                    raise ValueError(f"Sampling reference window mismatch: {dev}/{length}/{stride}")
+            row["sampling_reference_match"] = True if reference_info is not None else None
             if len(ds):
                 first=sample_batches(ds,args.batch_size,args.seed,args.workers,args.batches)
                 replay=sample_batches(ds,args.batch_size,args.seed,args.workers,args.batches)
@@ -209,7 +244,8 @@ def analyze(args, out):
                 index_windows_verified=sum(r["windows"] for r in rows),
                 decoded_clips_first_pass=sum(r["decoded_clips"] for r in rows),
                 parent_peak_rss_bytes=rss_bytes,policies=rows,
-                sampling_policy_selected=False,scientific_validation="pending")
+                sampling_policy_selected=False,scientific_validation="pending",
+                sampling_reference=reference_info)
     write_json(out/"loader.json",result)
     lines=["# IPAD sequence-aware loader — train only","",
            "| Device | L/s | Windows | Decoded clips | Clips/s | Status |",
@@ -229,6 +265,7 @@ def add_parser(sub):
     p=sub.add_parser("ipad-loader",help="Verify sequence-safe training clips and deterministic loader")
     p.add_argument("--devices",nargs="+",default=["S01","R01"])
     p.add_argument("--root")
+    p.add_argument("--sampling-run",help="Explicit successful v0.2.3 run for window-count cross-check")
     p.add_argument("--policies",nargs="+",type=policy_arg)
     p.add_argument("--size",type=int,default=112)
     p.add_argument("--batch-size",type=int,default=4)
