@@ -74,3 +74,5 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 - v0.6.2.1: read-only review support implemented; actual packet generation, standalone verification and human review pending. No scientific exit approval.
 
 - v0.6.2.1 observed: 230 tests PASS; 490 review sheets generated in 38.30 s, execution PASS; PDF descriptive audit recorded. Standalone verification and scientific review pending.
+
+- v0.6.2.1 standalone verification PASS (run `20261214T132552294059Z_ipad-data-review-verify`); engineering scope complete, scientific review pending.
