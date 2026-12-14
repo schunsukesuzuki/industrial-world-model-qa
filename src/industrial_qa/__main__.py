@@ -160,7 +160,10 @@ def main():
     data_review.add_parsers(sub)
     from . import temporal_review
     temporal_review.add_parsers(sub)
+    from . import sim_to_real
+    sim_to_real.add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-sim-to-real','ipad-sim-to-real-verify'): sim_to_real.execute(a); return
     if a.cmd in ('ipad-temporal-review','ipad-temporal-review-verify'): temporal_review.execute(a); return
     if a.cmd in ('ipad-data-review','ipad-data-review-verify'): data_review.execute(a); return
     if a.cmd in ('ipad-predictive-residual','ipad-predictive-residual-verify'): predictive_residual.execute(a); return

@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.6.2.2
+# Industrial World Model QA — v0.7.0
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -257,3 +257,7 @@ Generate a local read-only review packet for all retained near-duplicate candida
 ## v0.6.2.2 — Extended temporal similarity diagnostics
 
 Read-only multi-anchor 16/32-frame comparison with bounded lag search, signed-change and motion-weighted appearance metrics on the sealed prior candidates. See [algorithm and reproduction](docs/logs/v0.6.2.2.md). Target-machine 244 tests, 458-pair execution and standalone verification PASS reported; scientific review pending; no duplicate or model decision.
+
+## v0.7.0 — Sim-to-real latent predictor transfer
+
+Four predictor schedules on all nine sealed frozen representations, matched full-batch updates and a real-exposure control. Real fit-video exclusion only; no encoder adaptation, test or validation evaluation. See [protocol and reproduction](docs/logs/v0.7.0.md). Target execution pending.
