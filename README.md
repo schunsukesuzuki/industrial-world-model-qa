@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.4.1
+# Industrial World Model QA — v0.4.2
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -208,4 +208,8 @@ Read-only decomposition of sealed v0.4.0 readouts and frame-mean patch features 
 
 ## v0.4.1 — Non-predictive baseline scores
 
-Fit-only pixel, motion and saved random readout RMSE scores with pooled and device-conditioned equal-video-weight leave-one-video-out references. Replays the exact v0.4.0 clip pixel digest, with no new encoder inference. No labels, threshold or comparative evaluation. See [algorithm and commands](docs/logs/v0.4.1.md). Actual fit-only baseline run PASS (192/192 scores, exact pixel replay, 12.46 s); pytest and independent artifact verification not yet reported.
+Fit-only pixel, motion and saved random readout RMSE scores with pooled and device-conditioned equal-video-weight leave-one-video-out references. Replays the exact v0.4.0 clip pixel digest, with no new encoder inference. No labels, threshold or comparative evaluation. See [algorithm and commands](docs/logs/v0.4.1.md). Actual fit-only baseline run PASS (192/192 scores, exact pixel replay, 12.46 s); 114 tests PASS, artifact verification PASS twice.
+
+## v0.4.2 — Frozen pretrained DINOv2 control
+
+Pinned DINOv2 ViT-S/14, fit-only exact pixel replay, frame CLS and temporal mean, covariance decomposition and sequence-excluded scoring. 121 tests, actual inference and artifact verification PASS; numerical metrics not yet supplied. See [algorithm and execution log](docs/logs/v0.4.2.md).
