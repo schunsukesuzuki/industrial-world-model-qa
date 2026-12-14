@@ -239,6 +239,12 @@ def load_binary_labels(path, expected, context):
         raise ValueError(f"{context}: label length {len(y)} != {expected} test frames ({path.name})")
     return y.astype(np.uint8, copy=False), original_shape
 
+def canonical_sequence_id(value):
+    """Normalize only whole ASCII decimal IDs; retain other IDs verbatim."""
+    if re.fullmatch(r"[0-9]+", value):
+        return value.lstrip("0") or "0"
+    return value
+
 def label_tests(dataset, rows, devices, labels_dir=None):
     # Actual mirror layout: <device>/test_label/<sequence>.npy.
     # Upstream evaluator also supports device-wide frame_labels_<device>.npy.
@@ -256,9 +262,19 @@ def label_tests(dataset, rows, devices, labels_dir=None):
         by_id = {}
         for p in candidates:
             if p.parent.name.lower() == "test_label" and device_id(p.parent.parent.name) == dev:
-                if p.stem in by_id:
-                    raise ValueError(f"Duplicate sequence label for {dev}/{p.stem}")
-                by_id[p.stem] = p
+                canonical = canonical_sequence_id(p.stem)
+                if canonical in by_id:
+                    raise ValueError(f"Duplicate sequence label for {dev}/{canonical}: "
+                                     f"{by_id[canonical].name}, {p.name}")
+                by_id[canonical] = p
+        sequence_by_id = {}
+        for row in tests:
+            seq = row["sequence"]
+            canonical = canonical_sequence_id(seq)
+            if canonical in sequence_by_id:
+                raise ValueError(f"{dev}: test sequence ID collision after normalization: "
+                                 f"{sequence_by_id[canonical]!r}, {seq!r}")
+            sequence_by_id[canonical] = seq
         pattern = re.compile(r"^frame_labels_"+dev+r"(?:_.*)?\.npy$", re.I)
         matches = [p for p in candidates if pattern.fullmatch(p.name)]
         if len(matches) > 1:
@@ -274,11 +290,11 @@ def label_tests(dataset, rows, devices, labels_dir=None):
             details[dev] = {"status": "missing", "candidate_npy_count": len(candidates),
                             "missing_sequences": [r["sequence"] for r in tests]}
             continue
-        sequence_ids = {r["sequence"] for r in tests}
-        extra = sorted(set(by_id) - sequence_ids)
+        sequence_ids = set(sequence_by_id)
+        extra = sorted(by_id[k].stem for k in set(by_id) - sequence_ids)
         if extra:
             raise ValueError(f"{dev}: label IDs without matching test sequences: {extra}")
-        missing = sorted(sequence_ids - set(by_id)) if by_id else []
+        missing = sorted(sequence_by_id[k] for k in sequence_ids - set(by_id)) if by_id else []
         # Do not silently fall back from an incomplete per-sequence annotation set.
         sequence_info = {}
         offset = 0
@@ -287,14 +303,16 @@ def label_tests(dataset, rows, devices, labels_dir=None):
             agg_slice = aggregate[offset:offset+n] if aggregate is not None else None
             offset += n
             if by_id:
-                if seq not in by_id:
+                canonical = canonical_sequence_id(seq)
+                if canonical not in by_id:
                     continue
-                p = by_id[seq]
+                p = by_id[canonical]
                 y, shape = load_binary_labels(p, n, f"{dev}/{seq}")
                 if agg_slice is not None and not np.array_equal(y, agg_slice):
                     raise ValueError(f"{dev}/{seq}: per-sequence and device-wide labels disagree")
                 status = "sequence_id_binary_length_checked_order_assumed"
-                sequence_info[seq] = {"file": p.name, "sha256": digest(p), "shape": shape,
+                sequence_info[seq] = {"file": p.name, "canonical_sequence_id": canonical,
+                                      "label_id": p.stem, "sha256": digest(p), "shape": shape,
                                       "frames": n, "anomaly_frames": int(y.sum())}
             else:
                 y = agg_slice
