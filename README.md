@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.5.0.1
+# Industrial World Model QA — v0.5.0.2
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -221,3 +221,7 @@ Matched 32-clip cohort, random-control initialization, official upstream view/in
 ## v0.5.0.1 — Matched concentration diagnostics
 
 Read-only sealed fit feature analysis: absolute covariance ratios, pooled/within/device CKA, scale-normalized reversal and optional identity-verified initial projector reconstruction. No image decoding or training. See [algorithm and commands](docs/logs/v0.5.0.1.md). 138 tests, concentration diagnostics and artifact verification PASS; scientific QA pending.
+
+## v0.5.0.2 — SIGReg weight ablation
+
+Four matched fixed-seed arms, baseline replay gate, checkpoint verification and concentration diagnostics. See [algorithm and commands](docs/logs/v0.5.0.2.md). Execution pending; no scientific selection.
