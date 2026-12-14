@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.5.0.4
+# Industrial World Model QA — v0.5.1
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -233,3 +233,7 @@ Matched finite-cohort subsampling across four frozen checkpoints; normalized/raw
 ## v0.5.0.4 — View / token sampling ablation
 
 Four matched arms at fixed lambda, batch size and initialization; strict baseline replay, one-factor changes to global/local token budgets or local crop scale. See [protocol and commands](docs/logs/v0.5.0.4.md). 168 tests, four-arm execution and artifact verification PASS; scientific QA pending.
+
+## v0.5.1 — Representation assessment
+
+Read-only matched fit-cohort assessment of nine distinct representation conditions, device identity probe, within-device pixel and reference CKA, motion proxy association and temporal lag geometry. See [protocol and commands](docs/logs/v0.5.1.md). Execution pending; held-out scientific QA remains blocked.
