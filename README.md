@@ -252,4 +252,4 @@ Nested video-excluded reference residuals, robust MAD and empirical rank scores 
 
 ## v0.6.2.1 — Data quality review support
 
-Generate a local read-only review packet for all retained near-duplicate candidates and fit residual clips. The packet includes paired image sheets, local grayscale/temporal diagnostics, per-horizon residual timelines, and an unreviewed CSV template. See [reproduction and scope](docs/logs/v0.6.2.1.md). Actual target-machine execution and human review remain pending; no threshold, split change or scientific approval is implied.
+Generate a local read-only review packet for all retained near-duplicate candidates and fit residual clips. The packet includes paired image sheets, local grayscale/temporal diagnostics, per-horizon residual timelines, and an unreviewed CSV template. See [reproduction and scope](docs/logs/v0.6.2.1.md). Target-machine execution and 230 tests PASS reported; standalone verification and human review remain pending. No threshold, split change or scientific approval is implied.

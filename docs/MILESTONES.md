@@ -72,3 +72,5 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 - v0.6.2: nested fit-only predictive residual diagnostics implemented; 211 tests, nested residual execution, parent replay and standalone verification PASS; scientific QA pending. No calibrated threshold or anomaly decision.
 
 - v0.6.2.1: read-only review support implemented; actual packet generation, standalone verification and human review pending. No scientific exit approval.
+
+- v0.6.2.1 observed: 230 tests PASS; 490 review sheets generated in 38.30 s, execution PASS; PDF descriptive audit recorded. Standalone verification and scientific review pending.
