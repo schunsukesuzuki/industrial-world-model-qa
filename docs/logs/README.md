@@ -37,4 +37,4 @@ For future versions, use one Markdown file per version with: objective, environm
 
 For algorithm-bearing versions, include a mathematical or procedural specification tied to implementation, with assumptions, hyperparameters, validation conditions and limitations. Use GitHub-compatible fenced `math` blocks for display equations and dollar-plus-backtick delimiters for inline math. Preserve original execution evidence and distinguish retrospective documentation from new experimental results.
 
-[v0.7.1 — Robustness and ablations](v0.7.1.md): 274 tests and execution PASS; full report and standalone verification pending.
+[v0.7.1 — Robustness and ablations](v0.7.1.md): 274 tests, execution and standalone verification PASS; scientific gate pending.

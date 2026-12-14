@@ -264,4 +264,4 @@ Four predictor schedules on all nine sealed frozen representations, matched full
 
 ## v0.7.1 — Robustness and ablations
 
-[Protocol and reproduction](docs/logs/v0.7.1.md): paired real-video subsets, adaptation, amplitude, regularization, query perturbation and context controls; parent replay. Target execution pending. Fit-only, no scientific approval.
+[Protocol and reproduction](docs/logs/v0.7.1.md): paired real-video subsets, adaptation, amplitude, regularization, query perturbation and context controls; parent replay. 274 tests, target execution and standalone verification PASS. Fit-only, no scientific approval.

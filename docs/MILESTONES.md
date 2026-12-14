@@ -89,3 +89,5 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 - v0.7.1: sample efficiency and one-factor robustness implemented; target execution and scientific review pending.
 
 - v0.7.1 observed: 274 tests PASS; nine-condition, 20-config execution PASS, 11,520 forecast rows; parent and full-budget replay PASS. Full report, pin and standalone verification pending; scientific exit pending.
+
+- v0.7.1 final engineering exit: 274 tests, 192.05 s experiment, 11,520 forecast rows, parent/full-budget replay and standalone verification PASS; H5 low-data advantage not supported overall; scientific gate pending. See v0.7.1 log for pin and measured analysis.

@@ -79,3 +79,5 @@ Before confirmatory test, register a primary metric per hypothesis, baseline, di
 ### H5 exploratory screening decision — v0.7.0
 
 The initial transfer comparison uses frozen causal latent arrays and a small displacement predictor only. Match total updates for three primary arms and real-update exposure for a fourth control. Fit-video exclusion is not end-to-end holdout; encoder transfer and distinct real-video sample efficiency remain separate unanswered questions. No scientific validation or threshold approval is implied. See [v0.7.0 protocol](logs/v0.7.0.md).
+
+H5 v0.7.1: 9-condition unweighted mean median gains vs real-only at k=3/7/15 are +.0141/+ .0704/+.0324 percent (respectively); no consistent low-data transfer advantage overall. Some representation-specific small gains, descriptive only. Context direction outperforms intercept-only in all nine at k=7 seed=17; not evidence of synthetic transfer alone. Engineering verification PASS; independent scientific evaluation pending.
