@@ -128,7 +128,10 @@ def main():
     split.add_parser(sub)
     from . import quarantine
     quarantine.add_parser(sub)
+    from . import registry
+    registry.add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-track','ipad-track-verify'): registry.execute(a); return
     if a.cmd=='ipad-quarantine': quarantine.execute(a); return
     if a.cmd=='ipad-split': split.execute(a); return
     if a.cmd=='ipad-loader': video.execute(a); return
