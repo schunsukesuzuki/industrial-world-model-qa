@@ -6,7 +6,7 @@ Baseline: 2026-12-12 JST, v0.2.2. Milestones are evidence-based, not calendar pr
 |---|---|---|---|
 | M0 — Environment and upstream integration | v0.1.0–v0.1.1 | CPU scope passed (reported) | Unit tests, finite training and exact checkpoint readback; native MPS separate |
 | M1 — Authorized data and temporal foundation | v0.2.0–v0.2.3 | In progress | Dataset provenance, strict label validation, training-only dynamics, defensible sampling comparison |
-| M2 — Reproducible video data pipeline | v0.3.0–v0.3.2 | Planned | Sequence-safe dataset, locked splits, leakage audit and immutable run metadata |
+| M2 — Reproducible video data pipeline | v0.3.0–v0.3.2 | v0.3.0 implemented; execution pending | Sequence-safe dataset, locked splits, leakage audit and immutable run metadata |
 | M3 — Baseline and representation quality | v0.4.0–v0.5.1 | Planned | Reproducible controls and held-out representation diagnostics |
 | M4 — Predictive visual dynamics | v0.6.0–v0.6.2 | Planned | Persistence/ridge/learned prediction comparison and calibrated score interface |
 | M5 — Transfer and robustness | v0.7.0–v0.7.1 | Planned | Controlled sim-to-real comparisons, ablations and failure analysis |
@@ -19,7 +19,7 @@ Observed: Docker CPU smoke and short synthetic/Walking Tours workshop runs repor
 
 ## M1 — Data and temporal foundation
 
-Observed: S01/R01 subset profiling reported 24,438 verified files, 24,402 frames, 150 sequences. Original strict annotation gate failed; 36 per-sequence NPY files subsequently identified. Corrected parser, train-only dynamics and sampling comparison implemented, but updated gate outputs have not been supplied.
+Observed: S01/R01 subset profiling reported 24,438 verified files, 24,402 frames, 150 sequences. Original strict annotation gate failed; 36 per-sequence NPY files subsequently identified. Corrected strict parser PASS, train-only dynamics PASS and sampling comparison PASS reported on 2026-12-14; no policy selected. Semantic alignment and separate acquisition evidence remain pending.
 
 Exit checks:
 - Record acquisition provenance and integrity evidence, dataset use conditions, and updated strict annotation gate. Independently check within-video label alignment/semantics before downstream anomaly evaluation.
