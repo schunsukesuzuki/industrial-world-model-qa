@@ -158,7 +158,7 @@ SAMPLING=$(ls -dt artifacts/*_ipad-sampling | head -1)
 docker compose exec -T lab python -m industrial_qa ipad-loader --devices S01 R01 --sampling-run "$SAMPLING"
 ```
 
-Outputs: experiment.json, environment.json, policies.csv, loader.json, report.md, gate.json under artifacts/<UTC>_ipad-loader/. Target-machine validation pending. See [algorithm and expected counts](docs/logs/v0.3.0.md). No new dependencies or data downloads.
+Outputs: experiment.json, environment.json, policies.csv, loader.json, report.md, gate.json under artifacts/<UTC>_ipad-loader/. Target-machine CPU validation reported PASS: 62 tests, 84,350 windows, 10/10 sampling count and replay matches, no test images decoded. See [algorithm and observed results](docs/logs/v0.3.0.md). No new dependencies or data downloads.
 
 ## Sources / licenses
 
