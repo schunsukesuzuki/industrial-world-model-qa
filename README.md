@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.6.1
+# Industrial World Model QA — v0.6.2
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -245,3 +245,7 @@ Nine frozen representation conditions; causal-prefix re-extraction, same-device 
 ## v0.6.1 — Lightweight nonlinear latent predictor
 
 Fold-local PCA, mean displacement, matched linear and Gaussian kernel ridge, and shifted-target controls on sealed causal latents. See [protocol and commands](docs/logs/v0.6.1.md). 199 tests, nine-condition execution, parent replay and standalone verification PASS; scientific QA pending; scientific QA remains blocked.
+
+## v0.6.2 — Predictive residual diagnostics
+
+Nested video-excluded reference residuals, robust MAD and empirical rank scores across four horizons. Fit only; no anomaly decisions or thresholds. See [protocol](docs/logs/v0.6.2.md). Execution pending.

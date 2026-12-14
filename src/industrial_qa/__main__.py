@@ -154,7 +154,10 @@ def main():
     latent_prediction.add_parsers(sub)
     from . import lightweight_predictor
     lightweight_predictor.add_parsers(sub)
+    from . import predictive_residual
+    predictive_residual.add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-predictive-residual','ipad-predictive-residual-verify'): predictive_residual.execute(a); return
     if a.cmd in ('ipad-lightweight-predictor','ipad-lightweight-predictor-verify'): lightweight_predictor.execute(a); return
     if a.cmd in ('ipad-latent-prediction','ipad-latent-prediction-verify'): latent_prediction.execute(a); return
     if a.cmd in ('ipad-representation-assessment','ipad-representation-assessment-verify'): assessment.execute(a); return

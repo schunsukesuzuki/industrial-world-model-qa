@@ -94,3 +94,5 @@ Compare to motion-energy and non-predictive latent-distance baselines. The resid
 ## Final deliverable
 
 A reproducible offline workflow from authorized data to independently checked temporal predictions and anomaly scores, with baseline comparisons and inspectable examples of failures. Independent QA means scoring/evaluation is logically isolated from fitting and calibration, not third-party certification. Production monitoring, realtime control, deployment SLAs, safety guarantees and commercial use are out of scope.
+
+- v0.6.2: nested outer/inner video exclusion, three residual methods, median/MAD and empirical rank normalization, equal-horizon aggregation and method agreement. No held-out calibration.
