@@ -26,6 +26,7 @@ These records capture target-machine validation, quantitative evidence, limitati
 | [v0.5.0.3](v0.5.0.3.md) | Frozen masked-view ECF diagnostics | 158 tests, ECF diagnostics and artifact verification PASS; scientific QA pending | 2026-12-14 |
 | [v0.5.0.4](v0.5.0.4.md) | View / token sampling ablation | 168 tests, four-arm execution and artifact verification PASS; scientific QA pending | 2026-12-14 |
 | [v0.5.1](v0.5.1.md) | Matched fit-only representation assessment | 178 tests and nine-condition assessment PASS; separate artifact verification status pending | 2026-12-14 |
+| [v0.6.0](v0.6.0.md) | Causal latent dynamics baselines | Implementation; execution pending | 2026-12-14 |
 
 For future versions, use one Markdown file per version with: objective, environment/provenance, implementation, reproduction commands, run IDs, results, gate status, limitations, and decision/next step. Distinguish execution integrity from scientific hypothesis validation. Record only observed results; mark unverified items explicitly. Keep large artifacts, external data, credentials and machine-specific private paths out of the logs.
 
