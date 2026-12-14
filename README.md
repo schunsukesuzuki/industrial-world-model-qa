@@ -1,6 +1,6 @@
-# Industrial World Model QA — v0.7.1
+# Industrial World Model QA — v0.8.0
 
-A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
+A non-commercial research harness for lightweight video representation learning and independent QA. Current version v0.8.0 implements an independent fit-only QA audit of sealed prediction errors, with descriptive paired video resampling, failure-case extraction and artificial frame/event metric fixtures. Target execution and standalone artifact verification PASS; official test remains locked and scientific validation is pending. No external data or anomaly benchmark is bundled.
 
 ## Research plan and architecture
 
@@ -260,7 +260,7 @@ Read-only multi-anchor 16/32-frame comparison with bounded lag search, signed-ch
 
 ## v0.7.0 — Sim-to-real latent predictor transfer
 
-Four predictor schedules on all nine sealed frozen representations, matched full-batch updates and a real-exposure control. Real fit-video exclusion only; no encoder adaptation, test or validation evaluation. See [protocol and reproduction](docs/logs/v0.7.0.md). Target execution pending.
+Four predictor schedules on all nine sealed frozen representations, matched full-batch updates and a real-exposure control. Real fit-video exclusion only; no encoder adaptation, test or validation evaluation. See [protocol and reproduction](docs/logs/v0.7.0.md). 259 tests, target execution and standalone verification PASS; scientific review pending.
 
 ## v0.7.1 — Robustness and ablations
 
@@ -268,4 +268,4 @@ Four predictor schedules on all nine sealed frozen representations, matched full
 
 ## v0.8.0 — Independent QA
 
-[Protocol and reproduction](docs/logs/v0.8.0.md). Independent sealed-score audit, descriptive uncertainty, failure cases, artificial frame/event metric checks. Target execution pending; official test locked.
+[Protocol and reproduction](docs/logs/v0.8.0.md). Independent sealed-score audit, descriptive uncertainty, failure cases, artificial frame/event metric checks. 291 tests, target execution and standalone verification PASS; official test locked.

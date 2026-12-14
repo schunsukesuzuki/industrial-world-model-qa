@@ -31,7 +31,7 @@ These records capture target-machine validation, quantitative evidence, limitati
 | [v0.6.2](v0.6.2.md) | Nested predictive residual diagnostics | 211 tests, nested residual execution, parent replay and standalone verification PASS; scientific QA pending | 2026-12-14 |
 | [v0.6.2.1](v0.6.2.1.md) | Data quality review support | 230 tests and actual packet generation PASS; standalone verification PASS; human review pending | 2026-12-14 |
 | [v0.6.2.2](v0.6.2.2.md) | Extended temporal similarity diagnostics | 244 tests, 458-pair execution and standalone verification PASS; scientific review pending | 2026-12-14 |
-| [v0.7.0](v0.7.0.md) | Sim-to-real latent predictor transfer | Implementation; target execution and scientific review pending | 2026-12-14 |
+| [v0.7.0](v0.7.0.md) | Sim-to-real latent predictor transfer | 259 tests, execution and standalone verification PASS; scientific review pending | 2026-12-14 |
 
 For future versions, use one Markdown file per version with: objective, environment/provenance, implementation, reproduction commands, run IDs, results, gate status, limitations, and decision/next step. Distinguish execution integrity from scientific hypothesis validation. Record only observed results; mark unverified items explicitly. Keep large artifacts, external data, credentials and machine-specific private paths out of the logs.
 
@@ -39,4 +39,4 @@ For algorithm-bearing versions, include a mathematical or procedural specificati
 
 [v0.7.1 — Robustness and ablations](v0.7.1.md): 274 tests, execution and standalone verification PASS; scientific gate pending.
 
-[v0.8.0 — Independent QA](v0.8.0.md): implemented fit-only audit; target execution pending; locked test blocked.
+[v0.8.0 — Independent QA](v0.8.0.md): 291 tests, independent audit and standalone verification PASS; locked test blocked.

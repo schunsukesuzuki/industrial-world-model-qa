@@ -37,7 +37,7 @@ Build from verified data and inexpensive controls toward a lightweight predictiv
 | v0.6.2.2 | Extended temporal similarity diagnostics | Implemented: multi-anchor 16/32-frame windows, bounded lag and motion-weighted review; 244 tests, 458-pair execution and standalone verification PASS; scientific review pending |
 | v0.7.0 | Sim-to-real transfer | Implemented exploratory frozen-latent predictor transfer: matched total updates, real-exposure control, all nine conditions; 259 tests, execution and standalone verification PASS; scientific review pending |
 | v0.7.1 | Robustness and ablations | 274 tests, 20-config nine-condition execution, parent/full-budget replay and standalone verification PASS; H5 not supported overall; scientific gate pending |
-| v0.8.0 | Independent QA and locked test evaluation | Independent fit-only audit, paired video resampling, failure cases and artificial frame/event metric fixture implemented; target execution pending; official test remains locked |
+| v0.8.0 | Independent QA and locked test evaluation | 291 tests, independent fit-only audit and standalone verification PASS; artificial frame/event fixture PASS; official test remains locked |
 | v0.8.1 | Resource and portability evaluation | CPU/native MPS where supported, latency/memory/throughput with explicit scope |
 | v0.9.0 | Integrated research demo | Offline sequence timeline, score, threshold, evidence and abstention visualization |
 | v1.0.0 | Research release | Reproducibility bundle, documented negative results, limitations and non-commercial scope |

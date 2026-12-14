@@ -93,3 +93,5 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 - v0.7.1 final engineering exit: 274 tests, 192.05 s experiment, 11,520 forecast rows, parent/full-budget replay and standalone verification PASS; H5 low-data advantage not supported overall; scientific gate pending. See v0.7.1 log for pin and measured analysis.
 
 - v0.8.0: independent evaluator engineering implementation; target execution pending. Official test remains locked pending scientific protocol, data review and authorization.
+
+- v0.8.0 engineering fit-only exit: 291 tests, independent audit (4.976 s, 180 summaries, 69,120 errors) and standalone verification PASS. Scientific evaluation and locked-test authorization remain pending; next engineering phase v0.8.1.
