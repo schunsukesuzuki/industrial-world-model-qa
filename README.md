@@ -1,4 +1,4 @@
-# Industrial World Model QA — v0.2.3
+# Industrial World Model QA — v0.3.0
 
 A non-commercial research harness for lightweight video representation learning and independent QA. This release implements v0.1.0 (environment smoke test) and v0.1.1 (headless adaptation of the official MLO-lab LeVJEPA training workshop). v0.2.0/v0.2.1 add IPAD acquisition and structural profiling; no external data or anomaly benchmark is bundled.
 
@@ -147,6 +147,17 @@ PASS means finite loss/gradients/parameters, nonzero aggregate gradient, paramet
 ## Validation status at delivery
 
 Five unit tests and the generic CPU smoke passed in the build environment. The original build-environment record predates target-machine execution. Docker and both CPU workshop runs later passed on Mac Studio; see docs/logs. Native MPS remains unverified. No model weights or benchmark results are fabricated. Top-level dependency versions are pinned; the complete installed dependency set is recorded by pip freeze, not prelocked with hashes. The upstream lock is generated on the first successful fetch, not shipped with a guessed hash.
+
+## v0.3.0 — Sequence-aware Video Dataset / DataLoader
+
+Manifest-backed train-only lazy RGB uint8 clips (THWC, batch BTHWC), configurable clip length and stride, deterministic shuffle, exhaustive metadata window audit and bounded pixel replay. No normalization or model training; square resize is an explicit QA transform. Default policies 4/1, 4/2, 8/1, 8/2 and 16/1 are exploratory candidates, not selected policies.
+
+```bash
+docker compose exec -T lab python -m pytest -q
+docker compose exec -T lab python -m industrial_qa ipad-loader --devices S01 R01
+```
+
+Outputs: experiment.json, environment.json, policies.csv, loader.json, report.md, gate.json under artifacts/<UTC>_ipad-loader/. Target-machine validation pending. See [algorithm and expected counts](docs/logs/v0.3.0.md). No new dependencies or data downloads.
 
 ## Sources / licenses
 
