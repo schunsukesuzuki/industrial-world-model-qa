@@ -169,7 +169,7 @@ docker compose exec -T lab python -m pytest -q
 docker compose exec -T lab python -m industrial_qa ipad-split --devices S01 R01
 ```
 
-Optional --audit-test-perceptual performs an independent sampled test-image audit only; no test labels/scores enter training or selection. Outputs under artifacts/<UTC>_ipad-split/. See [v0.3.1 specification](docs/logs/v0.3.1.md). Target-machine execution pending; no final policy selected or model comparison approved.
+Optional --audit-test-perceptual performs an independent sampled test-image audit only; no test labels/scores enter training or selection. Outputs under artifacts/<UTC>_ipad-split/. See [v0.3.1 specification](docs/logs/v0.3.1.md). Target-machine results: 73 tests PASS; real-data gate FAIL (50 cross-partition file hashes). Split lock and fit revalidation blocked; no final policy selected or model comparison approved.
 
 ## Sources / licenses
 
