@@ -95,3 +95,5 @@ At each milestone append a dated log entry with version, run IDs, evidence links
 - v0.8.0: independent evaluator engineering implementation; target execution pending. Official test remains locked pending scientific protocol, data review and authorization.
 
 - v0.8.0 engineering fit-only exit: 291 tests, independent audit (4.976 s, 180 summaries, 69,120 errors) and standalone verification PASS. Scientific evaluation and locked-test authorization remain pending; next engineering phase v0.8.1.
+
+- v0.8.1 resource and portability implementation; target execution pending, optional native MPS separately verified; scientific test remains locked.

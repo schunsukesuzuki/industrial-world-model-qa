@@ -1,6 +1,6 @@
-# Industrial World Model QA — v0.8.0
+# Industrial World Model QA — v0.8.1
 
-A non-commercial research harness for lightweight video representation learning and independent QA. Current version v0.8.0 implements an independent fit-only QA audit of sealed prediction errors, with descriptive paired video resampling, failure-case extraction and artificial frame/event metric fixtures. Target execution and standalone artifact verification PASS; official test remains locked and scientific validation is pending. No external data or anomaly benchmark is bundled.
+A non-commercial research harness for lightweight video representation learning and independent QA. Current version v0.8.1 adds resource and numerical portability measurements of sealed latent predictors and independent QA. v0.8.0 target execution and standalone verification PASS; v0.8.1 target execution pending. Official test remains locked and scientific validation is pending. No external data or anomaly benchmark is bundled.
 
 ## Research plan and architecture
 
@@ -269,3 +269,7 @@ Four predictor schedules on all nine sealed frozen representations, matched full
 ## v0.8.0 — Independent QA
 
 [Protocol and reproduction](docs/logs/v0.8.0.md). Independent sealed-score audit, descriptive uncertainty, failure cases, artificial frame/event metric checks. 291 tests, target execution and standalone verification PASS; official test locked.
+
+## v0.8.1 — Resource and Portability Evaluation
+
+[Protocol and reproduction](docs/logs/v0.8.1.md). NumPy64 and Torch CPU32 latent forecast latency, optional native MPS32, numerical parity, memory footprint and independent QA throughput. Target execution pending; no end-to-end encoder or scientific performance claim.
