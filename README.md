@@ -220,4 +220,4 @@ Matched 32-clip cohort, random-control initialization, official upstream view/in
 
 ## v0.5.0.1 — Matched concentration diagnostics
 
-Read-only sealed fit feature analysis: absolute covariance ratios, pooled/within/device CKA, scale-normalized reversal and optional identity-verified initial projector reconstruction. No image decoding or training. See [algorithm and commands](docs/logs/v0.5.0.1.md). Target execution pending.
+Read-only sealed fit feature analysis: absolute covariance ratios, pooled/within/device CKA, scale-normalized reversal and optional identity-verified initial projector reconstruction. No image decoding or training. See [algorithm and commands](docs/logs/v0.5.0.1.md). 138 tests, concentration diagnostics and artifact verification PASS; scientific QA pending.
