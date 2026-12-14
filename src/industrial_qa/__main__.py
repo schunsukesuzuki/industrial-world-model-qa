@@ -142,7 +142,10 @@ def main():
     training.add_parsers(sub)
     from . import concentration
     concentration.add_parsers(sub)
+    from . import sigreg_ablation
+    sigreg_ablation.add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-sigreg-ablation','ipad-sigreg-ablation-verify'): sigreg_ablation.execute(a); return
     if a.cmd in ('ipad-concentration','ipad-concentration-verify'): concentration.execute(a); return
     if a.cmd in ('ipad-train','ipad-train-verify'): training.execute(a); return
     if a.cmd in ('fetch-dinov2','ipad-dinov2','ipad-dinov2-verify'): pretrained.execute(a); return
