@@ -172,7 +172,10 @@ def main():
     research_demo.add_parsers(sub)
     from . import research_release
     research_release.add_parsers(sub)
+    from . import real_only_training
+    real_only_training.add_parsers(sub)
     a=p.parse_args()
+    if a.cmd in ('ipad-real-only','ipad-real-only-verify'): real_only_training.execute(a); return
     if a.cmd in ('ipad-research-release','ipad-research-release-verify'): research_release.execute(a); return
     if a.cmd in ('ipad-research-demo','ipad-research-demo-verify'): research_demo.execute(a); return
     if a.cmd in ('ipad-resource','ipad-resource-verify'): resource_eval.execute(a); return
